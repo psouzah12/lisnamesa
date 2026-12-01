@@ -1,0 +1,22 @@
+LIS na Mesa (versão de bolso)
+
+Um arquivo só: lis-na-mesa.html. Funciona sem internet. Recordes, missões e a run
+em andamento ficam salvos no próprio aparelho, no navegador em que o jogo foi aberto.
+
+ANDROID
+1. Baixe o arquivo lis-na-mesa.html (ou descompacte o zip).
+2. Abra o app Arquivos, toque no arquivo e escolha abrir com o Chrome.
+3. Se quiser, no menu do Chrome use "Adicionar à tela inicial".
+
+IPHONE
+O iPhone não roda páginas com JavaScript abertas direto do app Arquivos: a prévia
+aparece parada. Há dois caminhos:
+- abrir o arquivo em um app visualizador de HTML local (procure "HTML viewer" na App Store), ou
+- abrir o jogo por um link (peça o link para quem publicou o jogo).
+
+COMO SE JOGA
+Toque em até 5 cartas e jogue a mão. Bata a meta de cada mesa antes de as garrafas
+acabarem. Entre as mesas, gaste tampinhas no boteco. As fases não têm fim.
+"Mesa do dia" dá o mesmo baralho para todo mundo: comparem os resultados no grupo.
+
+Efeitos sonoros: Kenney "Casino Audio" (CC0).
