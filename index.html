@@ -222,6 +222,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .ic { width: 42px; height: 42px; } .money { height: 42px; } .top { height: 44px; }
 
+/* v1.3.1: tamanhos fixos na logo do início (o Safari não resolve altura em % dentro de flex) */
+.home .hero { padding-top: 30px; }
+.home .hero .hl { flex: none; display: block; width: 250px; min-height: 0; } .home .hero .hl .lg { width: 100%; height: auto; max-width: none; max-height: none; }
+.home .hero .deco { flex: none; height: 96px; } .home .hero .deco svg { height: 96px; width: auto; } .home .hero .deco .bar-glass { height: 70px; } .home .hero .deco .bar-cap { height: 25px; } .home .hero .deco .bar-opener { height: 58px; }
+.home.t1 .hero .hl { width: 215px; } .home.t1 .hero .deco { height: 60px; } .home.t1 .hero .deco svg { height: 60px; } .home.t1 .hero .deco .bar-glass { height: 44px; } .home.t1 .hero .deco .bar-cap { height: 17px; } .home.t1 .hero .deco .bar-opener { height: 38px; }
+.home.t2 .hero .hl { width: 185px; } .home.t2 .hero .deco { display: none; } .home.t2 .hero { padding-top: 24px; }
+#splash .sd svg { height: 130px; width: auto; } #splash .sd .bar-glass { height: 94px; } #splash .sd .bar-cap { height: 36px; }
+.jk .art .obj { height: 82%; display: grid; place-items: center; } .jk .art .obj svg { height: 48px; max-height: 100%; width: auto; }
+
 </style>
 </head>
 <body>
@@ -992,6 +1001,7 @@ const SFX = {"slide1": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAA
       <div class="modes">${mode('classico', 'Clássico', M.best.fase ? 'recorde: fase ' + M.best.fase : 'fases sem fim', 'a')}${mode('dia', 'Mesa do dia', dd && dd.tries ? 'hoje: ' + where(dd.p) : 'mesmo baralho para todos', 'b')}${mode('blitz', 'Relâmpago', bb && bb.t ? 'hoje: ' + fmt(bb.t) : '3 minutos, pontue o máximo', 'c')}${mode('caos', 'Caos', M.rec.caos.p ? 'recorde: ' + where(M.rec.caos.p) : 'mais sorte, mais azar', 'd')}</div>
       <div class="row"><button class="btn ghost sm" id="h-board">Placar${rivN ? ' · ' + rivN : ''}</button><button class="btn ghost sm" id="h-q">Missões ${dn}/3</button><button class="btn ghost sm" id="h-how">Ajuda</button></div></div>`);
     { const g = $('.deco .bar-glass'); g.style.setProperty('--p', 1); g.classList.add('full'); }
+    { const room = app.clientHeight - (M.save ? 478 : 412); view.classList.toggle('t1', room < 300 && room >= 235); view.classList.toggle('t2', room < 235); }
     $$('.mode').forEach((b) => { b.onclick = () => { const m = b.dataset.m; if (m === 'blitz') return newBlitz(); if (M.save && !confirmNew) { confirmNew = true; toast('Isso apaga a run salva. Toque de novo para confirmar.', false); setTimeout(() => { confirmNew = false; }, 3500); return; } confirmNew = false; newRun(m); }; });
     if (M.save) $('#h-cont').onclick = () => wipe(resume);
     $('#h-prize').onclick = boardSheet; $('#h-q').onclick = qSheet; $('#h-board').onclick = boardSheet; $('#h-how').onclick = helpSheet; $('#h-lvl').onclick = qSheet;
