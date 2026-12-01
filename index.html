@@ -190,6 +190,18 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .li.prizeli { background: var(--beer); color: var(--suit-ink); } .li.prizeli small { color: var(--suit-ink) !important; opacity: .85; font-size: 13px !important; }
 .feltw .felt .cd + .cd { margin-left: -14px; }
 
+/* v1.2.1: folhas */
+#sheet .box > * { flex: none; }
+#sheet .box.tall { max-height: 93%; }
+#sheet .box { overscroll-behavior: contain; scrollbar-width: none; } #sheet .box::-webkit-scrollbar { display: none; }
+#sheet .foot { position: sticky; bottom: calc(-18px - var(--sab, 0px)); margin: 0 -16px calc(-18px - var(--sab, 0px)); padding: 12px 16px calc(18px + var(--sab, 0px)); background: linear-gradient(rgba(36,19,47,0), var(--ink-2) 26%); display: flex; flex-direction: column; z-index: 3; } #sheet .foot .btn { width: 100%; }
+#sheet .btn { flex: none; min-height: 50px; } #sheet .inp { min-height: 50px; font-size: 18px; }
+.nprize { display: flex; gap: 12px; align-items: center; padding: 14px; border-radius: 18px; background: var(--beer); color: var(--suit-ink); } .nprize .ni { width: 58px; flex: none; animation: clink 1.6s var(--ease-pop) .5s both; } .nprize .ni svg { width: 100%; display: block; }
+.nprize .t b { font-family: var(--display); font-weight: 800; font-stretch: 110%; font-size: 21px; letter-spacing: -.02em; display: block; line-height: 1.05; } .nprize .t span { display: block; font-size: 14.5px; line-height: 1.3; font-weight: 600; margin-top: 4px; } .nprize .t small { display: block; font-size: 12.5px; line-height: 1.3; margin-top: 5px; opacity: .85; }
+.nw { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 14px; background: rgba(255,255,255,.06); } .nw .ni { width: 40px; height: 44px; flex: none; display: grid; place-items: center; } .nw .ni svg { max-width: 100%; max-height: 100%; width: auto; height: 44px; display: block; overflow: visible; } .nw .ni .bar-cap { height: 36px; }
+.nw .t b { font-family: var(--display); font-weight: 800; font-size: 15.5px; display: block; letter-spacing: -.01em; } .nw .t span { display: block; font-size: 13px; line-height: 1.3; color: var(--muted); margin-top: 1px; }
+.nold { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 13px; line-height: 1.3; color: var(--muted); padding-left: 2px; } .nold b { color: var(--text); } .nold li { padding-left: 14px; position: relative; } .nold li::before { content: ''; position: absolute; left: 0; top: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--lilac); }
+
 </style>
 </head>
 <body>
@@ -486,6 +498,7 @@ const SFX = {"slide1": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAA
   /* ---------- tela: 400 de largura lógica, altura livre ---------- */
   let K = 1;
   function fit() {
+    const ae = document.activeElement; if (ae && ae.tagName === 'INPUT') return;
     const w = window.innerWidth, hh = window.innerHeight; K = Math.min(w / 400, hh / 700);
     app.style.transform = `translateX(-50%) scale(${K})`; app.style.transformOrigin = '50% 0'; app.style.height = hh / K + 'px';
   }
@@ -493,6 +506,7 @@ const SFX = {"slide1": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAA
   { let lastUp = 0; document.addEventListener('touchend', (e) => { const now = Date.now(); if (now - lastUp < 350 && e.cancelable) { e.preventDefault(); const t = e.target.closest && e.target.closest('button, a, [data-buy], .jk, .mode'); if (t && !t.disabled) t.click(); } lastUp = now; }, { passive: false });
     ['gesturestart', 'gesturechange', 'gestureend', 'dblclick'].forEach((n) => document.addEventListener(n, (e) => e.preventDefault(), { passive: false }));
     document.addEventListener('touchmove', (e) => { if (e.touches.length > 1 && e.cancelable) e.preventDefault(); }, { passive: false }); }
+  document.addEventListener('focusout', () => setTimeout(fit, 250));
   window.addEventListener('resize', fit); window.addEventListener('orientationchange', () => setTimeout(fit, 200)); fit();
   { const st = getComputedStyle(document.documentElement); app.style.setProperty('--sat', 'env(safe-area-inset-top, 0px)'); app.style.setProperty('--sab', 'env(safe-area-inset-bottom, 0px)'); void st; }
   { let d = ''; for (let k = 0; k < 2; k++) for (let i = 1; i <= 9; i++) { const R = i * 46, px = k ? 330 : 60, py = k ? 640 : 150; let p = ''; for (let j = 0; j <= 40; j++) { const a = (2 * Math.PI * j) / 40, m = 1 + 0.16 * Math.sin(a * 3 + k * 2 + i * 0.35) + 0.07 * Math.sin(a * 5 - i * 0.6); p += `${j ? 'L' : 'M'}${(px + R * m * Math.cos(a)).toFixed(0)} ${(py + R * m * 0.85 * Math.sin(a)).toFixed(0)}`; } d += `<path d="${p}Z" fill="none" stroke="#C596DA" stroke-opacity="${i % 3 ? 0.1 : 0.22}" stroke-width="1.2"/>`; }
@@ -529,7 +543,7 @@ const SFX = {"slide1": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAA
   function banner(top, big, lines) { const b = document.createElement('div'); b.className = 'banner'; b.innerHTML = `<small>${top}</small><b>${big}</b>${lines.map((l) => `<span class="${l[1] || ''}">${l[0]}</span>`).join('')}`; fx.appendChild(b); setTimeout(() => b.remove(), 1900); }
   const bump = (el) => { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); };
   function toast(html, cap = true) { const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = (cap ? BAR.cap(BAR.C.red, BAR.C.paper, true) : '') + `<div>${html}</div>`; $('#toasts').appendChild(t); setTimeout(() => t.remove(), 3800); }
-  function sheet(html, lock) { const s = $('#sheet'); s.querySelector('.box').innerHTML = html; s.classList.add('on'); s.querySelector('.scrim').onclick = lock ? null : closeSheet; return s.querySelector('.box'); }
+  function sheet(html, lock, cls) { const s = $('#sheet'), bx = s.querySelector('.box'); bx.className = 'box ' + (cls || ''); bx.innerHTML = html; bx.scrollTop = 0; s.classList.add('on'); s.querySelector('.scrim').onclick = lock ? null : closeSheet; return s.querySelector('.box'); }
   function closeSheet() { $('#sheet').classList.remove('on'); }
   function show(cls, html) { view.className = cls + ' in'; view.innerHTML = html; $$('#view > *').forEach((e, i) => e.style.setProperty('--i', i)); setTimeout(() => view.classList.remove('in'), 900); }
 
@@ -901,7 +915,7 @@ const SFX = {"slide1": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAA
       <div class="sec">Relâmpago · ${brDate(d)}</div>${rows('blitz', d, bb && bb.t ? { p: 0, h: M.rec.blitz.h, t: bb.t, x: bb.tries } : null)}
       <div class="sec">Clássico · recordes</div>${rows('classico', null, M.best.fase ? { p: M.best.p || Math.max(0, (M.best.fase - 1) * 3), h: M.best.hand, t: 0 } : null)}
       <div class="sec">Caos · recordes</div>${rows('caos', null, M.rec.caos.p ? { p: M.rec.caos.p, h: M.rec.caos.h, t: 0 } : null)}
-      <input id="b-code" class="inp" placeholder="Cole aqui o link ou o código de um colega" autocomplete="off"><button class="btn alt" id="b-add">Adicionar ao placar</button><button class="btn ghost" id="b-x">Fechar</button>`);
+      <div class="sec">Recebeu um resultado?</div><input id="b-code" class="inp" placeholder="Cole o link ou o código do colega" autocomplete="off"><button class="btn alt" id="b-add">Adicionar ao placar</button><div class="foot"><button class="btn ghost" id="b-x">Fechar</button></div>`, false, 'tall');
     b.querySelector('#b-x').onclick = closeSheet;
     b.querySelector('#b-add').onclick = () => { const v = b.querySelector('#b-code').value.trim(), c = (v.match(/[#?&]r=([\w-]+)/) || v.match(/([\w-]{24,})\s*$/) || [])[1], r = addRival(dec(c || '')); if (r) { toast(`<b>${r.n}</b> entrou no placar<small>${rivalLine(r)}</small>`); boardSheet(); } else toast('Não reconheci esse código.', false); };
   }
@@ -969,7 +983,7 @@ const SFX = {"slide1": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAA
       <div class="li"><div class="t">Caixinha<small>tampinhas guardadas para a próxima run</small></div><div class="v">${M.bank}</div></div>
       <h2 style="margin-top:6px">Conquistas</h2><p>Nível atual: <b>${lv.name}</b>. Cada conquista vale 60 XP.</p>
       ${ACH.map((a) => `<div class="li ${M.ach[a.id] ? 'done' : ''}"><div class="t">${a.t}<small>${a.d}</small></div><div class="v">${M.ach[a.id] ? 'feita' : ''}</div></div>`).join('')}
-      <button class="btn ghost" onclick="document.getElementById('sheet').classList.remove('on')">Fechar</button>`);
+      <div class="foot"><button class="btn ghost" onclick="document.getElementById('sheet').classList.remove('on')">Fechar</button></div>`, false, 'tall');
   }
   function helpSheet() {
     const b = sheet(`<h2>Ajuda</h2><button class="btn ghost" id="a-how">Como jogar e tabela de mãos</button><button class="btn ghost" id="a-news">Novidades da versão ${VER}</button><button class="btn ghost" id="a-name">Trocar meu nome${M.name ? ' (' + M.name + ')' : ''}</button><button class="btn ghost" id="a-snd">Som: ${M.snd ? 'ligado' : 'desligado'}</button><button class="btn" id="a-x">Fechar</button>`);
@@ -983,23 +997,23 @@ const SFX = {"slide1": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAA
       <p><b>Chope e cachaça:</b> os dois copos ao lado da mesa. Toque para armar antes de jogar a mão. O chope dá +50% de fichas e devolve um descarte. A cachaça dá ×2,5 mult, mas a mão seguinte vale metade.</p>
       <p><b>Sorte:</b> toda carta que pontua tem uma pequena chance de virar <b>borboleta</b> e multiplicar o mult por 1,5. Duas na mesma mão dão cascata; três, tempestade. Cartas de <b>borda dourada</b> rendem 2 tampinhas quando pontuam. Passar do dobro da meta também paga.</p>
       <div>${L.HANDS.map((hh, i) => { const v = S && S.lv ? hv(i) : { chips: hh.chips, mult: hh.mult, lv: 1 }; return `<div class="hr"><div>${hh.name}<small>${hint[i]}</small></div><div class="mini">${ex[i].map((c, k) => `<i class="${k < on[i] ? '' : 'o'}" style="color:#1D1024">${c}</i>`).join('')}</div><div class="pv">${v.chips} × ${v.mult}</div></div>`; }).join('')}</div>
-      <button class="btn ghost" onclick="document.getElementById('sheet').classList.remove('on')">Fechar</button>`);
+      <div class="foot"><button class="btn ghost" onclick="document.getElementById('sheet').classList.remove('on')">Fechar</button></div>`, false, 'tall');
   }
   function newsSheet(then) {
-    const it = (t, d) => `<div class="li"><div class="t"><b>${t}</b><small>${d}</small></div></div>`;
-    const b = sheet(`<p class="tag">_versão ${VER}</p><h2>O que chegou na mesa</h2>
-      <div class="li prizeli"><div class="t"><b>Prêmio do mês</b><small>Todo fim de mês, quem tiver a maior pontuação ganha um prêmio exclusivo do LIS na Mesa. Vale a sua melhor run do mês em Clássico, Mesa do dia ou Caos. Mande seu resultado pro time para entrar no placar.</small></div></div>
-      ${it('Sua pontuação na tela', 'A mesa mostra quantos pontos a run já tem, o seu melhor do mês e quanto falta para alcançar o líder.')}
-      ${it('Chope', 'Arme antes de jogar: +50% de fichas na mão e um descarte de volta. Você começa cada run com um.')}
-      ${it('Cachaça', 'Arme antes de jogar: a mão vale ×2,5 mult. A mão seguinte vem de ressaca e vale metade, então escolha bem a hora.')}
-      ${it('Balcão do boteco', 'Chope e cachaça ficam à venda entre as mesas. Transbordar a meta rende um chope, e vencer a saideira rende uma cachaça.')}
-      ${it('Mais difícil', 'As metas sobem mais rápido, a saideira pede mais pontos, a Rodada ganha uma regra a partir da fase 4 e a saideira ganha duas a partir da fase 7.')}
-      ${it('Sem zoom sem querer', 'Tocar duas vezes seguidas não aproxima mais a tela.')}
-      ${it('Placar do time', 'Mande seu resultado com imagem e link. Quem abre o link já vê você no placar dele.')}
-      ${it('Relâmpago e Caos', 'Três minutos para pontuar o máximo, ou uma run com mais sorte e mais azar.')}
-      ${it('Efeito borboleta e cartas douradas', 'Qualquer carta pode multiplicar o mult por 1,5. Borda dourada rende tampinhas.')}
-      ${it('Sete cartas novas', 'Borboleta, Bola de neve, Fractal, Dobradinha, Chorinho, Dado e Cisne negro.')}
-      <button class="btn" id="n-x">Bora jogar</button>`, !!then);
+    const it = (ico, t, d) => `<div class="nw"><div class="ni">${ico}</div><div class="t"><b>${t}</b><span>${d}</span></div></div>`;
+    const cap = (c) => BAR.cap(c, BAR.C.paper, true);
+    const b = sheet(`<div><p class="tag">_versão ${VER}</p><h2>O que chegou na mesa</h2></div>
+      <div class="nprize"><div class="ni">${BAR.cap(BAR.C.red, BAR.C.paper, true)}</div><div class="t"><b>Prêmio do mês</b><span>Todo fim de mês, quem tiver a maior pontuação ganha um prêmio exclusivo do LIS na Mesa.</span><small>Vale a sua melhor run do mês em Clássico, Mesa do dia ou Caos. Mande o resultado pro time para entrar no placar.</small></div></div>
+      <div class="sec">Novo nesta versão</div>
+      ${it(cap(BAR.C.purple), 'Sua pontuação na tela', 'A mesa mostra os pontos da run, o seu melhor do mês e quanto falta para alcançar o líder.')}
+      ${it(FULLGLASS, 'Chope', 'Arme antes de jogar: +50% de fichas e um descarte de volta. Toda run começa com um.')}
+      ${it(SHOT, 'Cachaça', 'Arme antes de jogar: a mão vale ×2,5 mult. A seguinte vem de ressaca e vale metade.')}
+      ${it(BAR.bottle(), 'Balcão do boteco', 'Chope e cachaça à venda entre as mesas. Transbordar a meta rende um chope; vencer a saideira, uma cachaça.')}
+      ${it(BAR.opener(), 'Mais difícil', 'Metas maiores, saideira mais cara, regra na Rodada a partir da fase 4 e duas regras na saideira a partir da fase 7.')}
+      ${it(cap(BAR.C.green), 'Sem zoom sem querer', 'Tocar duas vezes seguidas não aproxima mais a tela.')}
+      <div class="sec">Chegou na versão passada</div>
+      <ul class="nold"><li><b>Placar do time:</b> resultado com imagem e link; quem abre já vê você no placar.</li><li><b>Relâmpago e Caos:</b> três minutos para pontuar o máximo, ou uma run com mais sorte e mais azar.</li><li><b>Efeito borboleta e cartas douradas:</b> sorte que multiplica o mult e rende tampinhas.</li><li><b>Sete cartas novas</b> na prateleira do boteco.</li></ul>
+      <div class="foot"><button class="btn" id="n-x">Bora jogar</button></div>`, !!then, 'tall');
     b.querySelector('#n-x').onclick = () => { closeSheet(); if (then) then(); };
   }
   function nameSheet(then) {
@@ -1022,13 +1036,12 @@ const SFX = {"slide1": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAA
   /* link aberto com o jogo já carregado: entra no placar sem recarregar */
   window.addEventListener('hashchange', () => { const r = fromHash(); if (!r) return; toast(`<b>${r.n}</b> fez ${rivalLine(r)}<small>Bate essa?</small>`); if (!S || S.stage === 'over' || !$('.hand')) boardSheet(); });
   function afterSplash() {
-    home();
     const greet = () => { if (incoming) { toast(`<b>${incoming.n}</b> fez ${rivalLine(incoming)}<small>Bate essa?</small>`); setTimeout(boardSheet, 900); } };
     const askName = () => (M.name ? greet() : nameSheet(() => { home(); greet(); }));
     if (M.ver !== VER) { M.ver = VER; persist(); newsSheet(askName); } else askName();
   }
   (function splash() {
-    const sp = $('#splash'); if (RM) { sp.remove(); return afterSplash(); }
+    const sp = $('#splash'); if (RM) { sp.remove(); home(); return afterSplash(); }
     sp.innerHTML = `<div class="sl">${LG.logo}</div><div class="sd">${BAR.bottle()}${BAR.glass()}${BAR.cap(BAR.C.red)}</div>`;
     const q = (s) => sp.querySelector(s), pop = 'cubic-bezier(.3,1.5,.5,1)', out = 'cubic-bezier(.2,.85,.25,1)', A = (el, kf, o) => el.animate(kf, Object.assign({ fill: 'backwards' }, o));
     A(q('.lg-L'), [{ transform: 'translateX(-500px) skewX(-14deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, delay: 120, easing: pop });
@@ -1040,7 +1053,7 @@ const SFX = {"slide1": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAA
     A(q('.lg-tag'), [{ transform: 'scaleX(0)' }, { transform: 'none' }], { duration: 340, delay: 1480, easing: out });
     $$('.sd > *', sp).forEach((e, i) => A(e, [{ transform: 'translateY(-60px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 480, delay: 1650 + i * 110, easing: pop }));
     q('.bar-glass').style.setProperty('--p', 1); q('.bar-glass').classList.add('full');
-    let done = false; const end = () => { if (done) return; done = true; afterSplash(); sp.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 320, fill: 'forwards' }).onfinish = () => sp.remove(); };
+    let done = false; const end = () => { if (done) return; done = true; home(); sp.style.pointerEvents = 'none'; sp.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 320, fill: 'forwards' }).onfinish = () => { sp.remove(); afterSplash(); }; };
     const t = setTimeout(end, 2700); sp.addEventListener('pointerdown', () => { clearTimeout(t); end(); }, { once: true });
   })();
 })();
