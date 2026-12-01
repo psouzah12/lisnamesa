@@ -143,6 +143,53 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; } .stats .panel { padding: 10px 12px; text-align: left; } .stats b { font-size: 26px; display: block; line-height: 1.05; }
 @media (prefers-reduced-motion: reduce) { * { animation-duration: .01s !important; transition-duration: .01s !important; } }
 
+/* v1.1 */
+#splash { position: absolute; inset: 0; z-index: 90; background: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; }
+#splash .sl { width: 300px; } #splash .lg { width: 100%; height: auto; } #splash .lg .lg-tag { transform-origin: 0% 50%; }
+#splash .sd { display: flex; align-items: flex-end; gap: 14px; height: 130px; } #splash .sd svg { height: 100%; width: auto; display: block; overflow: visible; } #splash .sd .bar-glass { height: 72%; } #splash .sd .bar-cap { height: 28%; }
+#wipe { position: absolute; top: -10%; bottom: -10%; left: -20%; width: 140%; z-index: 80; background: linear-gradient(90deg, var(--purple) 0 12%, var(--red) 12% 88%, var(--green) 88% 100%); transform: translateX(-135%) skewX(-14deg); pointer-events: none; visibility: hidden; } #wipe.go { visibility: visible; pointer-events: auto; }
+.banner { position: absolute; left: 0; right: 0; top: 34%; padding: 18px 22px; background: var(--red); transform: rotate(-4deg) scale(1.08); text-align: center; animation: ban 1.85s var(--ease-out) both; box-shadow: 0 14px 30px rgba(0,0,0,.45); }
+.banner small { display: block; font-size: 14px; font-weight: 600; opacity: .9; } .banner b { display: block; font-family: var(--display); font-weight: 900; font-style: italic; font-stretch: 110%; font-size: 46px; line-height: 1; letter-spacing: -.03em; margin: 2px 0 6px; }
+.banner span { display: block; font-size: 14px; font-weight: 600; line-height: 1.3; } .banner span.bad { color: #FFE1E2; } .banner span.ok { color: #D8FFC9; }
+@keyframes ban { 0% { opacity: 0; transform: translateX(-110%) rotate(-4deg) scale(1.08); } 16% { opacity: 1; transform: translateX(0) rotate(-4deg) scale(1.08); } 80% { opacity: 1; transform: translateX(0) rotate(-4deg) scale(1.08); } 100% { opacity: 0; transform: translateX(110%) rotate(-4deg) scale(1.08); } }
+.leaf { position: absolute; left: 0; top: 0; width: 13px; height: 13px; margin: -6px 0 0 -6px; border-radius: 70% 0 70% 0; background: var(--lilac); } .leaf:nth-child(3n) { background: var(--green); } .leaf:nth-child(4n) { background: var(--paper); width: 9px; height: 9px; }
+.float.bf { color: var(--lilac); font-size: 17px; } .float.bfb { color: var(--lilac); font-style: italic; font-size: 44px; } .float.hot { color: var(--beer); font-size: 64px; }
+.cd.gold { box-shadow: 0 0 0 3px var(--beer), 0 5px 10px rgba(0,0,0,.4); } .cd.gold::before { content: ''; position: absolute; right: 5px; top: 5px; width: 13px; height: 13px; border-radius: 50%; background: var(--beer); box-shadow: 0 0 0 2px rgba(246,178,26,.35); }
+.hand .cd.gold.sel { box-shadow: 0 0 0 3px var(--red), 0 0 0 6px var(--beer), 0 12px 16px rgba(0,0,0,.5); }
+.felt .cd.bfly { box-shadow: 0 0 0 3px var(--lilac), 0 0 22px rgba(197,150,218,.9); } .felt .cd.paid { box-shadow: 0 0 0 3px var(--beer), 0 0 22px rgba(246,178,26,.8); }
+.calc.hot { animation: hot .5s var(--ease-pop); box-shadow: 0 0 0 2px var(--beer), 0 0 26px rgba(246,178,26,.45); } @keyframes hot { 40% { transform: scale(1.05); } }
+.shake2 { animation: shake2 .5s; } @keyframes shake2 { 15% { transform: translate(-8px, 4px) rotate(-.6deg); } 35% { transform: translate(8px, -5px) rotate(.6deg); } 55% { transform: translate(-6px, 3px); } 75% { transform: translate(5px, -2px); } }
+#app.tense::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 30; box-shadow: inset 0 0 70px 14px rgba(237,28,36,.5); animation: tense 1.1s ease-in-out infinite; } @keyframes tense { 50% { opacity: .35; } }
+.score .rule.ok, .next .inf .rule.ok { color: #B8F0A6; } .score .rule.riv { color: var(--lilac); } .lbl.bad { color: #FFB3B6; font-size: 13px; line-height: 1.3; }
+.clock { font-size: 40px; line-height: 1; } .clock.low { color: #FF6B70; animation: bump .5s infinite; }
+.home .hero .hl { width: 250px; } .home .hero .hl .lg { width: 100%; height: auto; } .home .hero { gap: 10px; }
+.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+.mode { text-align: left; padding: 12px 13px; border-radius: 16px; min-height: 76px; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; transition: transform .12s; position: relative; overflow: hidden; } .mode:active { transform: scale(.96); }
+.mode b { font-family: var(--display); font-weight: 800; font-stretch: 108%; font-size: 19px; letter-spacing: -.02em; line-height: 1; } .mode span { font-size: 12px; line-height: 1.2; opacity: .9; }
+.mode.a { background: var(--red); } .mode.b { background: var(--purple); } .mode.c { background: var(--paper); color: var(--suit-ink); } .mode.d { background: var(--green-ink); }
+.over .hero { gap: 8px; } .rec { background: var(--beer); color: var(--suit-ink); font-family: var(--display); font-weight: 800; font-size: 14px; padding: 5px 12px; border-radius: 20px; animation: bump .5s var(--ease-pop) .5s both; }
+.sub.riv b { color: var(--lilac); } .sub.ok { color: #B8F0A6; } .home .sub b { color: var(--text); }
+.inp { height: 50px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,.08); color: var(--text); font: inherit; font-size: 16px; padding: 0 14px; width: 100%; -webkit-user-select: text; user-select: text; outline: none; } .inp:focus { border-color: var(--lilac); }
+.shot { width: 62%; align-self: center; border-radius: 14px; display: block; box-shadow: 0 10px 24px rgba(0,0,0,.5); } a.btn { text-decoration: none; color: var(--text); }
+.li.me { background: rgba(120,43,144,.5); } .li .v.pos { min-width: 26px; color: var(--muted); } #sheet .sec { margin-top: 4px; } #sheet .li .t b { font-family: var(--display); font-weight: 800; }
+
+.home .hero .deco { height: 96px; flex: 0 1 96px; min-height: 0; } .over .hero .deco { display: none; }
+
+/* v1.2 */
+* { touch-action: manipulation; }
+.runpts { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.25; } .runpts b { color: var(--text); font-size: 15px; }
+.feltw { flex: 1; min-height: 96px; position: relative; display: flex; } .feltw .felt { flex: 1; min-height: 0; padding-right: 50px; padding-left: 50px; }
+.drinks { position: absolute; right: 0; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 8px; }
+.dr { width: 48px; height: 48px; border-radius: 15px; background: rgba(255,255,255,.08); border: 1.5px solid var(--line); display: grid; place-items: center; position: relative; transition: transform .15s var(--ease-pop), background .2s, border-color .2s; }
+.dr svg { height: 32px; width: auto; display: block; overflow: visible; } .dr i { position: absolute; right: -5px; top: -5px; min-width: 19px; height: 19px; border-radius: 10px; background: var(--paper); color: var(--suit-ink); font-style: normal; font-size: 12px; display: grid; place-items: center; }
+.dr.none { opacity: .4; } .dr.on { background: var(--beer); border-color: var(--paper); transform: scale(1.12) rotate(-6deg); box-shadow: 0 0 20px rgba(246,178,26,.6); }
+.calc { position: relative; } .calc[data-note]:not([data-note=""])::after { content: attr(data-note); position: absolute; left: 12px; bottom: -9px; background: var(--beer); color: var(--suit-ink); font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 9px; white-space: nowrap; z-index: 2; }
+.calc.hang::after { background: #FFB3B6 !important; }
+.offer .up .bar-glass, .offer .up .bar-shot { height: 58px; width: auto; }
+.prize { width: 100%; text-align: left; padding: 10px 14px; border-radius: 16px; background: var(--beer); color: var(--suit-ink); display: flex; flex-direction: column; gap: 1px; } .prize > b { font-family: var(--display); font-weight: 800; font-stretch: 108%; font-size: 17px; letter-spacing: -.02em; } .prize span { font-size: 12.5px; line-height: 1.25; } .prize span b { font-size: 14px; }
+.li.prizeli { background: var(--beer); color: var(--suit-ink); } .li.prizeli small { color: var(--suit-ink) !important; opacity: .85; font-size: 13px !important; }
+.feltw .felt .cd + .cd { margin-left: -14px; }
+
 </style>
 </head>
 <body>
@@ -158,6 +205,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   <div id="fx"></div>
   <div id="sheet"><div class="scrim"></div><div class="box"></div></div>
   <div id="toasts"></div>
+  <div id="wipe"></div>
+  <div id="splash"></div>
 </div>
 <script>
 /* Lógica pura da Mesa do LIS: baralho, mãos, probabilidade exata, moeda de risco e previsão. */
@@ -440,6 +489,10 @@ const SFX = {"slide1": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAA
     const w = window.innerWidth, hh = window.innerHeight; K = Math.min(w / 400, hh / 700);
     app.style.transform = `translateX(-50%) scale(${K})`; app.style.transformOrigin = '50% 0'; app.style.height = hh / K + 'px';
   }
+  /* sem zoom por toque duplo nem por pinça: o segundo toque rápido vira um clique comum */
+  { let lastUp = 0; document.addEventListener('touchend', (e) => { const now = Date.now(); if (now - lastUp < 350 && e.cancelable) { e.preventDefault(); const t = e.target.closest && e.target.closest('button, a, [data-buy], .jk, .mode'); if (t && !t.disabled) t.click(); } lastUp = now; }, { passive: false });
+    ['gesturestart', 'gesturechange', 'gestureend', 'dblclick'].forEach((n) => document.addEventListener(n, (e) => e.preventDefault(), { passive: false }));
+    document.addEventListener('touchmove', (e) => { if (e.touches.length > 1 && e.cancelable) e.preventDefault(); }, { passive: false }); }
   window.addEventListener('resize', fit); window.addEventListener('orientationchange', () => setTimeout(fit, 200)); fit();
   { const st = getComputedStyle(document.documentElement); app.style.setProperty('--sat', 'env(safe-area-inset-top, 0px)'); app.style.setProperty('--sab', 'env(safe-area-inset-bottom, 0px)'); void st; }
   { let d = ''; for (let k = 0; k < 2; k++) for (let i = 1; i <= 9; i++) { const R = i * 46, px = k ? 330 : 60, py = k ? 640 : 150; let p = ''; for (let j = 0; j <= 40; j++) { const a = (2 * Math.PI * j) / 40, m = 1 + 0.16 * Math.sin(a * 3 + k * 2 + i * 0.35) + 0.07 * Math.sin(a * 5 - i * 0.6); p += `${j ? 'L' : 'M'}${(px + R * m * Math.cos(a)).toFixed(0)} ${(py + R * m * 0.85 * Math.sin(a)).toFixed(0)}`; } d += `<path d="${p}Z" fill="none" stroke="#C596DA" stroke-opacity="${i % 3 ? 0.1 : 0.22}" stroke-width="1.2"/>`; }
@@ -447,10 +500,10 @@ const SFX = {"slide1": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAA
   app.style.setProperty('--cap', BAR.uri(BAR.cap(BAR.C.red, BAR.C.paper, false)));
 
   /* ---------- memória do aparelho ---------- */
-  const KEY = 'lis-na-mesa-bolso-1';
+  const KEY = 'lis-na-mesa-bolso-1', VER = '1.2', RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let memOK = true;
   const M = (() => { let m = null; try { m = JSON.parse(localStorage.getItem(KEY)); } catch (e) { memOK = false; }
-    return Object.assign({ best: { fase: 0, hand: 0, total: 0 }, daily: {}, q: null, ach: {}, xp: 0, bank: 0, st: { mesas: 0, runs: 0, days: [] }, snd: true, save: null }, m || {}); })();
+    return Object.assign({ best: { fase: 0, hand: 0, total: 0 }, daily: {}, q: null, ach: {}, xp: 0, bank: 0, st: { mesas: 0, runs: 0, days: [] }, snd: true, save: null, ver: null, name: '', riv: {}, blitz: {}, rec: { caos: { p: 0, h: 0 }, blitz: { t: 0, h: 0 } }, streak: { d: null, n: 0 }, month: {} }, m || {}); })();
   const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(M)); } catch (e) { memOK = false; } };
 
   /* ---------- som (efeitos Kenney, CC0) ---------- */
@@ -467,6 +520,13 @@ const SFX = {"slide1": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAA
   function floatAt(el, txt, cls = '') { const p = pos(el), e = document.createElement('div'); e.className = 'float ' + cls; e.textContent = txt; e.style.setProperty('--fx', p.x + 'px'); e.style.setProperty('--fy', p.y + 'px'); fx.appendChild(e); setTimeout(() => e.remove(), 1200); }
   function capsFly(from, to, n) { const a = pos(from), b = pos(to); for (let i = 0; i < n; i++) { const e = document.createElement('i'); e.className = 'tok'; fx.appendChild(e); const mx = (a.x + b.x) / 2 + (Math.random() - 0.5) * 120, my = Math.min(a.y, b.y) - 40 - Math.random() * 60;
     e.animate([{ transform: `translate(${a.x}px,${a.y + a.h / 2}px) scale(.4)`, opacity: 0 }, { transform: `translate(${mx}px,${my}px) scale(1.1) rotate(200deg)`, opacity: 1, offset: 0.5 }, { transform: `translate(${b.x}px,${b.y + b.h / 2}px) scale(.5) rotate(380deg)`, opacity: 0.9 }], { duration: 560 + Math.random() * 160, delay: i * 45, easing: 'cubic-bezier(.45,0,.55,1)', fill: 'backwards' }).onfinish = () => e.remove(); } }
+  function burst(el, n, cls) { const a = pos(el); for (let i = 0; i < n; i++) { const e = document.createElement('i'); e.className = cls; fx.appendChild(e); const ang = Math.random() * 6.283, d = 50 + Math.random() * 110, wob = (Math.random() - 0.5) * 90;
+    e.animate([{ transform: `translate(${a.x}px,${a.y + a.h / 2}px) scale(.3) rotate(0deg)`, opacity: 1 }, { transform: `translate(${a.x + Math.cos(ang) * d * 0.5 + wob}px,${a.y + a.h / 2 + Math.sin(ang) * d * 0.5 - 30}px) scale(1.1) rotate(${200 + Math.random() * 200}deg)`, opacity: 1, offset: 0.45 }, { transform: `translate(${a.x + Math.cos(ang) * d - wob}px,${a.y + a.h / 2 + Math.sin(ang) * d + 60}px) scale(.6) rotate(${500 + Math.random() * 300}deg)`, opacity: 0 }], { duration: 800 + Math.random() * 500, easing: 'cubic-bezier(.2,.7,.4,1)' }).onfinish = () => e.remove(); } }
+  function countTo(el, from, to, ms) { if (RM || from === to) { el.textContent = fmt(to); return; } const t0 = performance.now(); const step = (t) => { const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+  function wipe(fn) { if (RM) return fn(); const w = $('#wipe'); if (w.classList.contains('go')) return fn(); w.classList.add('go'); Snd.flip();
+    const o = { duration: 300, easing: 'cubic-bezier(.6,0,.3,1)', fill: 'forwards' }, a = w.animate([{ transform: 'translateX(-135%) skewX(-14deg)' }, { transform: 'translateX(0) skewX(-14deg)' }], o);
+    a.finished.then(() => { fn(); return sleep(90); }).then(() => w.animate([{ transform: 'translateX(0) skewX(-14deg)' }, { transform: 'translateX(135%) skewX(-14deg)' }], o).finished).then(() => { w.getAnimations().forEach((x) => x.cancel()); w.classList.remove('go'); }); }
+  function banner(top, big, lines) { const b = document.createElement('div'); b.className = 'banner'; b.innerHTML = `<small>${top}</small><b>${big}</b>${lines.map((l) => `<span class="${l[1] || ''}">${l[0]}</span>`).join('')}`; fx.appendChild(b); setTimeout(() => b.remove(), 1900); }
   const bump = (el) => { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); };
   function toast(html, cap = true) { const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = (cap ? BAR.cap(BAR.C.red, BAR.C.paper, true) : '') + `<div>${html}</div>`; $('#toasts').appendChild(t); setTimeout(() => t.remove(), 3800); }
   function sheet(html, lock) { const s = $('#sheet'); s.querySelector('.box').innerHTML = html; s.classList.add('on'); s.querySelector('.scrim').onclick = lock ? null : closeSheet; return s.querySelector('.box'); }
@@ -501,22 +561,32 @@ const SFX = {"slide1": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAA
     isabelle: { n: 'Isabelle', t: 'time', c: 6, d: '+3 mult para cada naipe diferente entre as cartas que pontuam.', art: ART.isabelle, hand: (x) => ({ m: 3 * new Set(x.sc.map((c) => c.s)).size }) },
     paulo: { n: 'Paulo', t: 'time', c: 6, d: 'Cada J, Q ou K que pontua dá +4 mult.', art: ART.paulo, card: (x, c) => (c.r >= 9 && c.r <= 11 ? { m: 4 } : null) },
     gabriel: { n: 'Gabriel', t: 'time', c: 6, d: (j) => `O Estatístico: +1 mult a cada mesa batida com ele. Agora vale +${2 + ((j && j.n) || 0)}.`, art: ART.gabriel, hand: (x, j) => ({ m: 2 + (j.n || 0) }), win: (j) => { j.n = (j.n || 0) + 1; } },
-    copo: { n: 'Copo', c: 4, d: '+60 fichas quando a mão tem par, trinca, full ou quadra.', art: obj(P.ink, BAR.glass().replace('class="bar-glass"', 'class="bar-glass full" style="--p:1"')), hand: (x) => (PAIRISH.includes(x.cat) ? { c: 60 } : null) },
+    copo: { n: 'Copo', c: 4, d: '+80 fichas quando a mão tem par, trinca, full ou quadra.', art: obj(P.ink, BAR.glass().replace('class="bar-glass"', 'class="bar-glass full" style="--p:1"')), hand: (x) => (PAIRISH.includes(x.cat) ? { c: 80 } : null) },
     abridor: { n: 'Abridor', c: 6, d: 'A primeira mão de cada mesa vale ×2 mult.', art: obj(P.red, BAR.opener()), hand: (x) => (x.first ? { x: 2 } : null) },
     saideira: { n: 'Saideira', c: 6, d: 'A última mão da mesa vale ×3 mult.', art: obj(P.green, BAR.bottle()), hand: (x) => (x.last ? { x: 3 } : null) },
     tampinha: { n: 'Premiada', c: 5, d: 'Tampinha premiada: +1 tampinha a cada mão jogada.', art: obj(P.purple, BAR.cap(BAR.C.beer, BAR.C.ink, true)), played: () => 1 },
-    lupulo: { n: 'Lúpulo', c: 5, d: 'Cada carta de paus que pontua dá +3 mult.', art: obj(P.paper, `<svg viewBox="903 386 97 97"><path d="${LG.hop}" fill="${P.green}"/></svg>`), card: (x, c) => (c.s === 2 ? { m: 3 } : null) },
+    lupulo: { n: 'Lúpulo', c: 5, d: 'Cada carta de paus que pontua dá +4 mult.', art: obj(P.paper, `<svg viewBox="903 386 97 97"><path d="${LG.hop}" fill="${P.green}"/></svg>`), card: (x, c) => (c.s === 2 ? { m: 4 } : null) },
     engradado: { n: 'Engradado', c: 6, d: '+1 carta na mão.', art: gly(P.red, '+1'), pas: { size: 1 } },
-    petisco: { n: 'Petisco', c: 4, d: '+12 fichas por carta que pontua.', art: gly(P.purple, '+12'), card: () => ({ c: 12 }) },
-    bolacha: { n: 'Bolacha', c: 4, d: 'Bolacha de chope: +2 mult por descarte que sobrou.', art: gly(P.green, '○'), hand: (x) => (x.disc ? { m: 2 * x.disc } : null) },
-    outlier: { n: 'Outlier', c: 5, d: 'Carta alta vale ×3 mult.', art: gly(P.ink, '•'), hand: (x) => (x.cat === 0 ? { x: 3 } : null) },
+    petisco: { n: 'Petisco', c: 4, d: '+20 fichas por carta que pontua.', art: gly(P.purple, '+20'), card: () => ({ c: 20 }) },
+    bolacha: { n: 'Bolacha', c: 4, d: 'Bolacha de chope: +3 mult por descarte que sobrou.', art: gly(P.green, '○'), hand: (x) => (x.disc ? { m: 3 * x.disc } : null) },
+    outlier: { n: 'Outlier', c: 5, d: 'Carta alta vale ×4 mult.', art: gly(P.ink, '•'), hand: (x) => (x.cat === 0 ? { x: 4 } : null) },
     amostra: { n: 'Amostra', c: 5, d: 'Amostra pequena: mão jogada com 3 cartas ou menos ganha +10 mult.', art: gly(P.purple, 'n≤3'), hand: (x) => (x.n <= 3 ? { m: 10 } : null) },
     regressao: { n: 'Regressão', c: 5, d: 'Sequência ganha +60 fichas e +6 mult.', art: gly(P.red, '↗'), hand: (x) => (x.cat === 4 || x.cat === 8 ? { c: 60, m: 6 } : null) },
     correlacao: { n: 'Correlação', c: 6, d: 'Flush vale ×2 mult.', art: gly(P.green, 'ρ'), hand: (x) => (x.cat === 5 || x.cat === 8 ? { x: 2 } : null) },
     mediana: { n: 'Mediana', c: 4, d: 'Cada 7, 8 ou 9 que pontua dá +25 fichas.', art: gly(P.ink, 'x̃'), card: (x, c) => (c.r >= 5 && c.r <= 7 ? { c: 25 } : null) },
-    juros: { n: 'Juros', c: 5, d: 'Juros compostos: o juro por mesa pode chegar a 10 tampinhas.', art: gly(P.purple, '%'), pas: { cap: 5 } },
+    juros: { n: 'Juros', c: 5, d: 'Juros compostos: o juro por mesa pode chegar a 10 tampinhas, e cada mesa batida rende +1.', art: gly(P.purple, '%'), pas: { cap: 5, pay: 1 } },
+    borboleta: { n: 'Borboleta', c: 7, d: 'Efeito borboleta: cada carta que pontua passa a ter 1 chance em 3 de valer ×1,5 mult.', art: obj(P.ink, `<svg viewBox="903 386 97 97"><path d="${LG.hop}" fill="#C596DA"/></svg>`), pas: { bf: 0.25 } },
+    bolaneve: { n: 'Bola de neve', c: 7, d: (j) => `Ganha ×0,1 mult a cada mão jogada. Agora vale ×${(1 + 0.1 * ((j && j.n) || 0)).toLocaleString('pt-BR', { maximumFractionDigits: 1 })}.`, art: gly(P.purple, '❄'), hand: (x, j) => (j.n ? { x: Math.round((1 + 0.1 * j.n) * 10) / 10 } : null), after: (j) => { j.n = (j.n || 0) + 1; } },
+    fractal: { n: 'Fractal', c: 6, d: 'A primeira carta que pontua pontua duas vezes.', art: gly(P.green, '∞'), pas: { again: 1 } },
+    dobradinha: { n: 'Dobradinha', c: 5, d: 'Par e dois pares valem ×2 mult.', art: gly(P.red, '2×'), hand: (x) => (x.cat === 1 || x.cat === 2 ? { x: 2 } : null) },
+    chorinho: { n: 'Chorinho', c: 5, d: (j) => `Ganha +8 fichas para sempre a cada descarte usado. Agora vale +${(j && j.n) || 0}.`, art: obj(P.purple, BAR.glass().replace('class="bar-glass"', 'class="bar-glass" style="--p:.45"')), hand: (x, j) => (j.n ? { c: j.n } : null), disc: (j) => { j.n = (j.n || 0) + 8; } },
+    dado: { n: 'Dado', c: 4, d: 'Dado viciado: cada mão ganha de +1 a +20 mult, na sorte.', art: gly(P.ink, '⚅'), hand: (x) => ({ m: 1 + Math.floor(x.rng() * 20) }) },
+    cisne: { n: 'Cisne negro', c: 6, d: 'Em cada mão, 1 chance em 6 de valer ×5 mult.', art: gly('#0B050F', '×5'), hand: (x) => (x.rng() < 1 / 6 ? { x: 5, big: 'Cisne negro' } : null) },
     squad: { n: 'Squad', c: 7, d: '×1 mult mais 0,5 para cada carta do time na sua mesa.', art: gly(P.red, '×'), hand: (x) => { const k = x.S.jok.filter((j) => J[j.id].t === 'time').length; return k ? { x: 1 + 0.5 * k } : null; } },
   };
+  const SHOT = `<svg class="bar-shot" viewBox="0 0 60 80" aria-hidden="true"><path d="M8 6L52 6L45 70Q44 76 38 76L22 76Q16 76 15 70Z" fill="#fff" fill-opacity=".14"/><path d="M11.5 30L48.5 30L45 62L15 62Z" fill="#F3E7B0"/><path d="M15 62L45 62L44.2 70Q44 76 38 76L22 76Q16 76 15.8 70Z" fill="#fff" fill-opacity=".4"/><path d="M8 6L52 6L45 70Q44 76 38 76L22 76Q16 76 15 70Z" fill="none" stroke="#FBF8F4" stroke-opacity=".9" stroke-width="3.5" stroke-linejoin="round"/><path d="M17 14L22 56" stroke="#fff" stroke-opacity=".55" stroke-width="3.5" stroke-linecap="round"/></svg>`;
+  const FULLGLASS = BAR.glass().replace('class="bar-glass"', 'class="bar-glass full" style="--p:1"');
+  const DRINK = { ch: { n: 'Chope', c: 3, ico: FULLGLASS, d: 'Arme antes de jogar: a mão ganha +50% de fichas e você recupera 1 descarte. Sem contraindicação.' }, ca: { n: 'Cachaça', c: 2, ico: SHOT, d: 'Arme antes de jogar: a mão vale ×2,5 mult. A mão seguinte, na mesma mesa, vem de ressaca e vale metade.' } };
   const jdesc = (id, j) => (typeof J[id].d === 'function' ? J[id].d(j) : J[id].d);
   const jcard = (id, extra = '') => `<div class="jk" data-j="${id}" ${extra}><div class="art">${J[id].art}</div><div class="nm">${J[id].n}</div></div>`;
   const pas = (k) => S.jok.reduce((a, j) => a + ((J[j.id].pas || {})[k] || 0), 0);
@@ -524,17 +594,29 @@ const SFX = {"slide1": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAA
   /* ---------- mãos, fases e regras da saideira ---------- */
   const UP = [[10, 1], [15, 1], [20, 1], [20, 2], [30, 3], [15, 2], [25, 2], [30, 3], [40, 4]];
   const hv = (cat) => { const lv = S.lv[cat] || 1; return { lv, chips: L.HANDS[cat].chips + UP[cat][0] * (lv - 1), mult: L.HANDS[cat].mult + UP[cat][1] * (lv - 1) }; };
-  const BASE = [300, 800, 2000, 5000, 11000, 20000, 35000, 50000];
+  const BASE = [300, 900, 2400, 6000, 14000, 28000, 50000, 85000];
   const round2 = (n) => { const p = Math.pow(10, Math.max(0, Math.floor(Math.log10(n)) - 1)); return Math.round(n / p) * p; };
-  const base = (f) => (f <= 8 ? BASE[f - 1] : round2(50000 * Math.pow(1.6, f - 8)));
-  const MESAS = [{ n: 'Aquecimento', k: 1, pay: 3 }, { n: 'Rodada', k: 1.5, pay: 4 }, { n: 'Saideira', k: 2, pay: 5 }];
+  const base = (f) => (f <= 8 ? BASE[f - 1] : round2(85000 * Math.pow(1.6, f - 8)));
+  const MESAS = [{ n: 'Aquecimento', k: 1, pay: 3 }, { n: 'Rodada', k: 1.5, pay: 4 }, { n: 'Saideira', k: 2.25, pay: 5 }];
   const RULES = {
     copas: { t: 'Cartas de copas não pontuam.', bad: (c) => c.s === 1 }, figuras: { t: 'J, Q e K não pontuam.', bad: (c) => c.r >= 9 && c.r <= 11 },
     seca: { t: 'Uma mão a menos.' }, curta: { t: 'Uma carta a menos na mão.' }, semdesc: { t: 'Sem descartes nesta mesa.' },
     repete: { t: 'Mão repetida nesta mesa vale metade.' }, cara: { t: 'A meta é 25% maior.' }, ressaca: { t: 'A primeira mão vale metade do mult.' },
   };
   const ruleFor = (seed, f) => { const ks = Object.keys(RULES); return ks[Math.floor(L.mulberry32(seed + f * 7919)() * ks.length)]; };
-  const targetOf = (f, m, rule) => Math.round(base(f) * MESAS[m].k * (m === 2 && rule === 'cara' ? 1.25 : 1));
+  const BONUS = { mao: 'Sorte: +1 mão nesta mesa.', desc: 'Sorte: +1 descarte nesta mesa.', grana: 'Sorte: +3 tampinhas agora.', desconto: 'Sorte: a meta está 20% menor.', naipe: (s) => `Sorte: cada carta de ${L.SUIT_NAMES[L.SUITS[s]]} que pontua dá +4 mult.` };
+  /* tudo que define uma mesa sai da semente, para a Mesa do dia ser igual para todos */
+  function plan(f, m) {
+    const caos = S.mode === 'caos', rules = [], r = L.mulberry32(S.seed + f * 5003 + m * 331);
+    if (m === 2) { rules.push(ruleFor(S.seed, f)); if (caos || f >= 7) { const ks = Object.keys(RULES).filter((k) => k !== rules[0]); rules.push(ks[Math.floor(r() * ks.length)]); } }
+    else if (m === 1 && f >= 4) rules.push(['curta', 'ressaca', 'repete', 'cara'][Math.floor(r() * 4)]);
+    let bonus = null; if (caos) { const k = ['mao', 'desc', 'grana', 'desconto', 'naipe'][Math.floor(r() * 5)]; bonus = { k, s: Math.floor(r() * 4) }; }
+    const gold = [], ng = caos ? 4 : 2; while (gold.length < ng) { const id = Math.floor(r() * 52); if (!gold.includes(id)) gold.push(id); }
+    const target = Math.round(base(f) * MESAS[m].k * (rules.includes('cara') ? 1.25 : 1) * (caos ? 1.2 : 1) * (bonus && bonus.k === 'desconto' ? 0.8 : 1));
+    return { rules, bonus, gold, target };
+  }
+  const bonusTxt = (b) => (b ? (b.k === 'naipe' ? BONUS.naipe(b.s) : BONUS[b.k]) : '');
+  const MODES = { classico: 'Clássico', dia: 'Mesa do dia', caos: 'Caos', blitz: 'Relâmpago' };
 
   /* ---------- missões do dia, conquistas e nível de freguês ---------- */
   const QP = [
@@ -547,6 +629,7 @@ const SFX = {"slide1": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAA
     { id: 'sf', t: 'Mão perfeita', d: 'Jogue um straight flush' }, { id: 'f5', t: 'Pegou o jeito', d: 'Chegue à fase 5' }, { id: 'f8', t: 'Fechou o bar', d: 'Chegue à fase 8' }, { id: 'f12', t: 'Lenda da mesa', d: 'Chegue à fase 12' },
     { id: 'h100k', t: 'Seis dígitos', d: 'Faça 100.000 pontos em uma mão' }, { id: 'h1m', t: 'Milhão', d: 'Faça 1.000.000 em uma mão' }, { id: 'time', t: 'Time completo', d: 'Tenha as 5 cartas do time ao mesmo tempo' },
     { id: 'rico', t: 'Caixinha cheia', d: 'Junte 25 tampinhas em uma run' }, { id: 'm50', t: 'Da casa', d: 'Bata 50 mesas no total' }, { id: 'd3', t: 'Cliente fiel', d: 'Jogue a Mesa do dia em 3 dias diferentes' },
+    { id: 'temp', t: 'Tempestade', d: 'Três borboletas na mesma mão' }, { id: 'transb', t: 'Transbordou', d: 'Bata uma mesa com o dobro da meta' }, { id: 'blitz50', t: 'Mão rápida', d: 'Faça 50.000 pontos no Relâmpago' }, { id: 'caos3', t: 'Domou o caos', d: 'Chegue à fase 3 no modo Caos' },
   ];
   const LV = [[0, 'Calouro'], [120, 'Freguês'], [320, 'Da casa'], [700, 'Sócio do boteco'], [1300, 'Dono da mesa'], [2200, 'Lenda do LIS']];
   const level = () => { let i = 0; while (i + 1 < LV.length && M.xp >= LV[i + 1][0]) i++; const nx = LV[i + 1]; return { i, name: LV[i][1], p: nx ? (M.xp - LV[i][0]) / (nx[0] - LV[i][0]) : 1, next: nx }; };
@@ -564,50 +647,88 @@ const SFX = {"slide1": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAA
   }
 
   /* ---------- estado da run ---------- */
-  let S = null, busy = false, sortBy = 'r';
-  const save = () => { M.save = S && S.stage !== 'over' ? S : null; persist(); };
-  function newRun(daily) {
-    const d = today(), bonus = Math.min(M.bank, 6); M.bank -= bonus; M.st.runs++;
-    if (daily && !M.st.days.includes(d)) { M.st.days.push(d); if (M.st.days.length >= 3) ach('d3'); }
-    S = { seed: daily ? hash('mesa' + d) : (Math.random() * 4294967296) >>> 0, daily: daily ? d : null, fase: 1, mesa: 0, money: 4 + bonus, jok: [], lv: {}, best: 0, total: 0, beaten: 0, stage: 'mesa' };
-    if (bonus) setTimeout(() => toast(`Caixinha: você começa com <b>+${bonus} tampinhas</b>`), 600);
-    startMesa();
+  let S = null, busy = false, sortBy = 'r', clock = null;
+  const mo = () => today().slice(0, 7), MES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'], mesNome = () => MES[new Date().getMonth()], diasMes = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate() - d.getDate(); };
+  const myMonth = () => (M.month[mo()] || { t: 0, h: 0 }), monthLeader = () => Object.values(M.riv).filter((r) => r.m === 'mes' && r.d === mo()).sort((a, b) => b.t - a.t)[0] || null;
+
+  const isBlitz = () => S && S.mode === 'blitz';
+  const save = () => { if (isBlitz()) return; M.save = S && S.stage !== 'over' ? S : null; persist(); };
+  const hasR = (r) => (S.rules || []).includes(r);
+  const bad = (c) => (S.rules || []).some((r) => RULES[r].bad && RULES[r].bad(c));
+  function touchDay() { const d = today(), y = new Date(Date.now() - 864e5), ys = y.getFullYear() + '-' + String(y.getMonth() + 1).padStart(2, '0') + '-' + String(y.getDate()).padStart(2, '0');
+    if (M.streak.d === d) return; M.streak.n = M.streak.d === ys ? M.streak.n + 1 : 1; M.streak.d = d; if (M.streak.n > 1) { xp(Math.min(50, M.streak.n * 10)); setTimeout(() => toast(`<b>${M.streak.n} dias seguidos</b> na mesa<small>+${Math.min(50, M.streak.n * 10)} XP</small>`), 1400); } }
+  function newRun(mode) {
+    const d = today(), dia = mode === 'dia', bonus = dia ? 0 : Math.min(M.bank, 6); M.bank -= bonus; M.st.runs++; touchDay();
+    if (dia) { if (!M.st.days.includes(d)) { M.st.days.push(d); if (M.st.days.length >= 3) ach('d3'); } const r = M.daily[d] || (M.daily[d] = { p: 0, hand: 0 }); r.tries = (r.tries || 0) + 1; }
+    S = { mode, seed: dia ? hash('mesa' + d) : (Math.random() * 4294967296) >>> 0, daily: dia ? d : null, fase: 1, mesa: 0, money: 4 + bonus, jok: [], lv: {}, best: 0, total: 0, beaten: 0, stage: 'mesa', bar: { ch: 1, ca: 0 }, arm: null, hang: false };
+    if (bonus) setTimeout(() => toast(`Caixinha: você começa com <b>+${bonus} tampinhas</b>`), 1500);
+    wipe(startMesa);
+  }
+  function newBlitz() {
+    const d = today(), r = L.mulberry32(hash('blitz' + d)), pool = ['isabelle', 'paulo', 'copo', 'lupulo', 'petisco', 'outlier', 'amostra', 'regressao', 'correlacao', 'mediana', 'borboleta', 'fractal', 'dobradinha', 'dado', 'cisne', 'engradado'], jok = [];
+    while (jok.length < 3) { const id = pool.splice(Math.floor(r() * pool.length), 1)[0]; jok.push({ id }); }
+    touchDay(); M.st.runs++; const rec = M.blitz[d] || (M.blitz[d] = { t: 0 }); rec.tries = (rec.tries || 0) + 1; persist();
+    S = { mode: 'blitz', seed: (Math.random() * 4294967296) >>> 0, daily: d, fase: 1, mesa: 0, money: 0, jok, lv: {}, best: 0, total: 0, beaten: 0, stage: 'mesa', rules: [], bonus: null, gold: [], score: 0, target: Math.max(5000, M.rec.blitz.t), hands: 99, disc: 99, size: 8 + (jok.some((j) => j.id === 'engradado') ? 1 : 0), hand: [], sel: [], used: [], hi: 0, tLeft: 180, started: false, noDisc: true, bar: { ch: 1, ca: 2 }, arm: null, hang: false };
+    S.deck = L.newDeck(L.mulberry32(S.seed)); S.maxH = S.maxD = 0; draw();
+    wipe(() => { renderMesa(true); banner('Relâmpago', '3 minutos', [['Mãos e descartes à vontade. O relógio começa na primeira carta.'], ['As três cartas de hoje são iguais para o time todo.', 'ok']]); Snd.shuffle(); });
   }
   function startMesa() {
-    const rule = S.mesa === 2 ? ruleFor(S.seed, S.fase) : null;
-    Object.assign(S, { stage: 'mesa', rule, target: targetOf(S.fase, S.mesa, rule), score: 0, hands: 4 + pas('hands') - (rule === 'seca' ? 1 : 0), disc: rule === 'semdesc' ? 0 : 3 + pas('disc'), size: 8 + pas('size') - (rule === 'curta' ? 1 : 0),
-      deck: L.newDeck(L.mulberry32(S.seed + S.fase * 1009 + S.mesa * 101)), hand: [], sel: [], used: [], hi: 0, noDisc: true, shop: null });
+    const p = plan(S.fase, S.mesa);
+    Object.assign(S, { stage: 'mesa', rules: p.rules, bonus: p.bonus, gold: p.gold, target: p.target, score: 0, hands: 4 + pas('hands') - (p.rules.includes('seca') ? 1 : 0) + (p.bonus && p.bonus.k === 'mao' ? 1 : 0), disc: p.rules.includes('semdesc') ? 0 : 3 + pas('disc') + (p.bonus && p.bonus.k === 'desc' ? 1 : 0), size: 8 + pas('size') - (p.rules.includes('curta') ? 1 : 0),
+      deck: L.newDeck(L.mulberry32(S.seed + S.fase * 1009 + S.mesa * 101)), hand: [], sel: [], used: [], hi: 0, noDisc: true, shop: null, arm: null, hang: false });
+    if (p.bonus && p.bonus.k === 'grana') S.money += 3;
     S.maxH = S.hands; S.maxD = S.disc; draw(); save(); renderMesa(true); Snd.shuffle();
+    banner(`Fase ${S.fase} · mesa ${S.mesa + 1} de 3`, MESAS[S.mesa].n, [[`meta ${fmt(S.target)}`]].concat(S.rules.map((r) => [RULES[r].t, 'bad'])).concat(S.bonus ? [[bonusTxt(S.bonus), 'ok']] : []));
   }
-  function draw() { while (S.hand.length < S.size && S.deck.length) { const c = S.deck.pop(); c.nw = 1; S.hand.push(c); } }
-  const bad = (c) => !!(S.rule && RULES[S.rule].bad && RULES[S.rule].bad(c));
+  function draw() {
+    if (isBlitz() && S.deck.length < S.size) { const held = new Set(S.hand.map((c) => c.id)); S.deck = L.newDeck(L.mulberry32(S.seed + S.hi * 31 + 7)).filter((c) => !held.has(c.id)); }
+    while (S.hand.length < S.size && S.deck.length) { const c = S.deck.pop(); c.nw = 1; S.hand.push(c); }
+  }
+  const rivalAhead = () => { if (!S || S.mode !== 'dia') return null; const l = Object.values(M.riv).filter((r) => r.m === 'dia' && r.d === S.daily && r.p > S.beaten).sort((a, b) => a.p - b.p); return l[0] || null; };
 
   /* ---------- mesa ---------- */
-  const cardHTML = (c, cls = '', st = '') => { const su = L.SUITS[c.s]; return `<div class="cd su-${su} ${cls}" data-id="${c.id}" style="${st}"><b>${L.RANKS[c.r]}</b><svg class="s1" viewBox="0 0 100 100"><use href="#su-${su}"/></svg><svg class="s2" viewBox="0 0 100 100"><use href="#su-${su}"/></svg></div>`; };
+  const cardHTML = (c, cls = '', st = '') => { const su = L.SUITS[c.s]; return `<div class="cd su-${su} ${cls}${S.gold && S.gold.includes(c.id) ? ' gold' : ''}" data-id="${c.id}" style="${st}"><b>${L.RANKS[c.r]}</b><svg class="s1" viewBox="0 0 100 100"><use href="#su-${su}"/></svg><svg class="s2" viewBox="0 0 100 100"><use href="#su-${su}"/></svg></div>`; };
+  const mmss = (t) => Math.floor(Math.max(0, t) / 60) + ':' + String(Math.ceil(Math.max(0, t)) % 60).padStart(2, '0');
   function renderMesa(first) {
-    const m = MESAS[S.mesa];
+    const m = MESAS[S.mesa], bz = isBlitz(), rv = rivalAhead();
     if (first || !$('.hand')) {
-      show('mesa', `<div class="top">${LG.logo}<div class="where"><b>Fase ${S.fase} · ${m.n}</b>${S.daily ? 'Mesa do dia ' + brDate(S.daily) : 'mesa ' + (S.mesa + 1) + ' de 3'}</div><div class="money" id="money">${BAR.cap(BAR.C.red, BAR.C.paper, false)}<b class="num">${S.money}</b></div><button class="ic" id="b-menu" aria-label="Menu">≡</button></div>
-        <div class="panel score"><div class="gl" id="gl">${BAR.glass()}</div><div class="mid"><b class="num" id="sc">0</b><div class="meta">meta <b class="num">${fmt(S.target)}</b></div>${S.rule ? `<div class="rule">${RULES[S.rule].t}</div>` : ''}</div>
-          <div class="side"><div class="cnt"><span class="lbl">mãos</span><div class="icos" id="i-h"></div><b class="num" id="n-h"></b></div><div class="cnt"><span class="lbl">descartes</span><div class="icos" id="i-d"></div><b class="num" id="n-d"></b></div></div></div>
+      const side = bz ? `<div class="side"><span class="lbl">tempo</span><b class="num clock" id="clock">${mmss(S.tLeft)}</b></div>`
+        : `<div class="side"><div class="cnt"><span class="lbl">mãos</span><div class="icos" id="i-h"></div><b class="num" id="n-h"></b></div><div class="cnt"><span class="lbl">descartes</span><div class="icos" id="i-d"></div><b class="num" id="n-d"></b></div></div>`;
+      show('mesa', `<div class="top">${LG.logo}<div class="where"><b>${bz ? 'Relâmpago' : `Fase ${S.fase} · ${m.n}`}</b>${bz ? 'o dia ' + brDate(S.daily) : S.mode === 'dia' ? 'Mesa do dia ' + brDate(S.daily) : (S.mode === 'caos' ? 'Caos · ' : '') + 'mesa ' + (S.mesa + 1) + ' de 3'}</div>${bz ? '' : `<div class="money" id="money">${BAR.cap(BAR.C.red, BAR.C.paper, false)}<b class="num">${S.money}</b></div>`}<button class="ic" id="b-menu" aria-label="Menu">≡</button></div>
+        <div class="panel score"><div class="gl" id="gl">${BAR.glass()}</div><div class="mid"><b class="num" id="sc">0</b><div class="meta" id="meta"></div>${S.rules.map((r) => `<div class="rule">${RULES[r].t}</div>`).join('')}${S.bonus ? `<div class="rule ok">${bonusTxt(S.bonus)}</div>` : ''}${rv ? `<div class="rule riv">Na frente: ${rv.n}, ${where(rv.p)}</div>` : ''}${bz ? '' : '<div class="runpts" id="runpts"></div>'}</div>${side}</div>
         <div class="joks" id="joks"></div>
-        <div class="panel calc"><div class="hn" id="hn"></div><div class="tile ch"><span>fichas</span><b class="num" id="v-c">0</b></div><span class="x">×</span><div class="tile mu"><span>mult</span><b class="num" id="v-m">0</b></div></div>
-        <div class="felt" id="felt"></div><div class="hand" id="hand"></div>
+        <div class="panel calc" id="calc"><div class="hn" id="hn"></div><div class="tile ch"><span>fichas</span><b class="num" id="v-c">0</b></div><span class="x">×</span><div class="tile mu"><span>mult</span><b class="num" id="v-m">0</b></div></div>
+        <div class="feltw"><div class="felt" id="felt"></div><div class="drinks" id="drinks"></div></div><div class="hand" id="hand"></div>
         <div class="acts"><button class="btn ghost" id="b-disc">Descartar</button><button class="sort" id="b-sort">ordem<b></b></button><button class="btn" id="b-play">Jogar mão</button></div>`);
       $('#b-menu').onclick = menu; $('#b-play').onclick = play; $('#b-disc').onclick = discard;
+      $('#drinks').addEventListener('click', (e) => { const b = e.target.closest('[data-dr]'); if (!b || busy) return; const k = b.dataset.dr; if (S.bar[k] < 1) { toast(`Sem ${DRINK[k].n.toLowerCase()}. ${isBlitz() ? '' : 'Dá para comprar no balcão do boteco.'}`, false); return; } S.arm = S.arm === k ? null : k; Snd.card(); buzz(15); drinks(); });
       $('#b-sort').onclick = () => { sortBy = sortBy === 'r' ? 's' : 'r'; Snd.slide(); renderHand(); };
-      $('#hand').addEventListener('pointerdown', (e) => { const el = e.target.closest('.cd'); if (!el || busy) return; const id = +el.dataset.id, i = S.sel.indexOf(id); if (i >= 0) S.sel.splice(i, 1); else if (S.sel.length < 5) S.sel.push(id); else { buzz(20); return; } Snd.card(); renderHand(); });
+      $('#hand').addEventListener('pointerdown', (e) => { const el = e.target.closest('.cd'); if (!el || busy || S.stage !== 'mesa') return; const id = +el.dataset.id, i = S.sel.indexOf(id); if (i >= 0) S.sel.splice(i, 1); else if (S.sel.length < 5) S.sel.push(id); else { buzz(20); return; } if (bz && !S.started) { S.started = true; tick(); } Snd.card(); renderHand(); });
       $('#joks').addEventListener('click', (e) => { const el = e.target.closest('.jk[data-j]'); if (el) jokSheet(el.dataset.j, false); });
-      $('#felt').innerHTML = `<p class="hint">Toque em até 5 cartas e jogue a melhor mão que conseguir.</p>`;
+      $('#felt').innerHTML = `<p class="hint">${bz ? 'Jogue o máximo de mãos que conseguir antes de o tempo acabar.' : 'Toque em até 5 cartas e jogue a melhor mão que conseguir. Carta de borda dourada rende 2 tampinhas quando pontua.'}</p>`;
     }
     renderJoks(); renderHand(); hud();
-    $('#sc').textContent = fmt(S.score); const g = $('#gl svg'); g.style.setProperty('--p', clamp(S.score / S.target, 0, 1)); g.classList.toggle('full', S.score >= S.target);
+    $('#sc').textContent = fmt(S.score); glassTo();
   }
-  function renderJoks() { const b = $('#joks'); if (!b) return; b.innerHTML = S.jok.map((j) => jcard(j.id)).join('') + Array.from({ length: 5 - S.jok.length }, () => '<div class="jk empty">vaga</div>').join(''); }
+  function glassTo() { const g = $('#gl svg'); if (!g) return; g.style.setProperty('--p', clamp(S.score / S.target, 0, 1)); g.classList.toggle('full', S.score >= S.target); }
+  function renderJoks() { const b = $('#joks'); if (!b) return; const n = isBlitz() ? 3 : 5; b.innerHTML = S.jok.map((j) => jcard(j.id)).join('') + Array.from({ length: Math.max(0, n - S.jok.length) }, () => '<div class="jk empty">vaga</div>').join(''); }
+  function drinks() { const b = $('#drinks'); if (!b) return; b.innerHTML = ['ch', 'ca'].map((k) => `<button class="dr ${S.arm === k ? 'on' : ''} ${S.bar[k] ? '' : 'none'}" data-dr="${k}" aria-label="${DRINK[k].n}">${DRINK[k].ico}<i class="num">${S.bar[k]}</i></button>`).join('');
+    const c = $('#calc'); if (c) { c.classList.toggle('hang', !!S.hang); c.dataset.note = S.hang ? 'ressaca da cachaça: esta mão vale metade' : S.arm === 'ca' ? 'cachaça armada: ×2,5 mult' : S.arm === 'ch' ? 'chope armado: +50% de fichas e +1 descarte' : ''; } }
   function hud() {
+    const meta = $('#meta'); if (!meta) return; drinks();
+    if (isBlitz()) { meta.innerHTML = M.rec.blitz.t ? `seu recorde <b class="num">${fmt(M.rec.blitz.t)}</b>` : 'pontos em 3 minutos'; return; }
     const ico = (box, n, max, mk) => { if (box.children.length !== max) box.innerHTML = Array.from({ length: max }, mk).join(''); Array.from(box.children).forEach((e, i) => e.classList.toggle('off', i >= n)); };
     ico($('#i-h'), S.hands, Math.max(S.maxH, S.hands), () => BAR.bottle()); ico($('#i-d'), S.disc, Math.max(S.maxD, S.disc), () => BAR.cap(BAR.C.purple, BAR.C.paper, false));
     $('#n-h').textContent = S.hands; $('#n-d').textContent = S.disc; $('#money b').textContent = S.money;
+    const left = S.target - S.score; meta.innerHTML = `meta <b class="num">${fmt(S.target)}</b>${left > 0 && S.score > 0 ? ` · faltam ${fmt(left)}` : ''}`;
+    app.classList.toggle('tense', S.stage === 'mesa' && S.hands === 1 && left > 0);
+    const ld = monthLeader(), mine = Math.max(myMonth().t, S.total), rp = $('#runpts'); if (rp) rp.innerHTML = `na run <b class="num">${fmt(S.total)}</b>${ld && ld.t > mine ? ` · líder do mês: ${ld.n}, ${fmt(ld.t)}` : myMonth().t > S.total ? ` · seu melhor do mês ${fmt(myMonth().t)}` : S.total > 0 && myMonth().t > 0 ? ' · já é o seu melhor do mês' : ''}`;
+  }
+  function tick() {
+    clearInterval(clock); let last = performance.now();
+    clock = setInterval(() => { if (!isBlitz() || S.stage !== 'mesa') { clearInterval(clock); return; } const now = performance.now(); S.tLeft -= (now - last) / 1000; last = now;
+      const c = $('#clock'); if (c) { c.textContent = mmss(S.tLeft); c.classList.toggle('low', S.tLeft <= 20); } app.classList.toggle('tense', S.tLeft <= 20 && S.tLeft > 0);
+      if (S.tLeft <= 0 && !busy) { clearInterval(clock); lose(); } }, 200);
   }
   function renderHand() {
     S.hand.sort((a, b) => (sortBy === 'r' ? b.r - a.r || a.s - b.s : a.s - b.s || b.r - a.r));
@@ -620,160 +741,308 @@ const SFX = {"slide1": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAA
     Object.values(old).forEach((e) => e.remove());
     $('#b-sort b').textContent = sortBy === 'r' ? 'valor' : 'naipe';
     const cs = S.hand.filter((c) => S.sel.includes(c.id)), ev0 = L.evalPlayed(cs);
-    if (!busy) { if (ev0.cat >= 0) { const v = hv(ev0.cat); $('#hn').innerHTML = `${L.HANDS[ev0.cat].name}<small>nível ${v.lv}</small>`; $('#v-c').textContent = v.chips; $('#v-m').textContent = v.mult; } else { $('#hn').innerHTML = `Monte sua mão<small>${S.deck.length} cartas no baralho</small>`; $('#v-c').textContent = 0; $('#v-m').textContent = 0; } }
+    if (!busy) { if (ev0.cat >= 0) { const v = hv(ev0.cat); $('#hn').innerHTML = `${L.HANDS[ev0.cat].name}<small>nível ${v.lv}</small>`; $('#v-c').textContent = v.chips; $('#v-m').textContent = v.mult; } else { $('#hn').innerHTML = `Monte sua mão<small>${isBlitz() ? 'mãos jogadas: ' + S.hi : S.deck.length + ' cartas no baralho'}</small>`; $('#v-c').textContent = 0; $('#v-m').textContent = 0; } }
     $('#b-play').disabled = !cs.length || busy; $('#b-disc').disabled = !cs.length || busy || S.disc < 1;
   }
   async function discard() {
-    if (busy || !S.sel.length || S.disc < 1) return; busy = true; Snd.slide(); S.disc--; S.noDisc = false;
+    if (busy || !S.sel.length || S.disc < 1 || S.stage !== 'mesa') return; busy = true; Snd.slide(); if (!isBlitz()) S.disc--; S.noDisc = false;
+    S.jok.forEach((j) => { if (J[j.id].disc) { J[j.id].disc(j); const e = $(`#joks .jk[data-j="${j.id}"]`); if (e) { e.classList.remove('fire'); void e.offsetWidth; e.classList.add('fire'); floatAt(e, '+8', 'ch'); } } });
     $$('#hand .cd.sel').forEach((e) => { e.style.transition = 'transform .3s, opacity .3s'; e.style.setProperty('--y', '160px'); e.style.opacity = 0; });
-    await sleep(260); S.hand = S.hand.filter((c) => !S.sel.includes(c.id)); S.sel = []; draw(); busy = false; save(); renderHand(); hud(); Snd.flip();
+    await sleep(isBlitz() ? 160 : 260); S.hand = S.hand.filter((c) => !S.sel.includes(c.id)); S.sel = []; draw(); busy = false; save(); renderHand(); hud(); Snd.flip();
   }
-  async function play() {
-    if (busy || !S.sel.length) return; busy = true;
-    const played = S.hand.filter((c) => S.sel.includes(c.id)), e0 = L.evalPlayed(played), cat = e0.cat, v = hv(cat), scIds = new Set(e0.scoring.map((c) => c.id));
+  async function play() { if (busy || !S.sel.length || S.stage !== 'mesa') return; busy = true; try { await playHand(); } catch (e) { busy = false; if (S && S.stage === 'mesa' && $('#hand')) { draw(); renderHand(); hud(); } } }
+  async function playHand() {
+    const bz = isBlitz(), played = S.hand.filter((c) => S.sel.includes(c.id)), e0 = L.evalPlayed(played), cat = e0.cat, v = hv(cat), scIds = new Set(e0.scoring.map((c) => c.id));
+    const rng = L.mulberry32(S.seed + S.fase * 7001 + S.mesa * 601 + S.hi * 53 + 9);
     S.hand = S.hand.filter((c) => !S.sel.includes(c.id)); S.sel = []; renderHand();
     const felt = $('#felt'); felt.innerHTML = played.map((c, i) => cardHTML(c, scIds.has(c.id) ? '' : 'dim', `--i:${i}`)).join(''); Snd.thud();
-    let chips = v.chips, mult = v.mult; const vc = $('#v-c'), vm = $('#v-m'), setT = () => { vc.textContent = fmt(chips); vm.textContent = Number.isInteger(mult) ? fmt(mult) : mult.toLocaleString('pt-BR', { maximumFractionDigits: 1 }); };
-    $('#hn').innerHTML = `${L.HANDS[cat].name}<small>nível ${v.lv}</small>`; setT(); await sleep(380);
-    const sc = played.filter((c) => scIds.has(c.id) && !bad(c)), x = { cat, sc, n: played.length, first: S.hi === 0, last: S.hands === 1, disc: S.disc, S };
+    let chips = v.chips, mult = v.mult; const vc = $('#v-c'), vm = $('#v-m'), setT = () => { vc.textContent = fmt(chips); vm.textContent = Number.isInteger(mult) ? fmt(mult) : mult >= 1000 ? fmt(mult) : mult.toLocaleString('pt-BR', { maximumFractionDigits: 1 }); };
+    $('#hn').innerHTML = `${L.HANDS[cat].name}<small>nível ${v.lv}</small>`; setT();
+    const fast = (bz ? 0.42 : 1) * (played.length + S.jok.length > 7 ? 0.7 : 1); await sleep(380 * fast);
+    const sc = played.filter((c) => scIds.has(c.id) && !bad(c)), x = { cat, sc, n: played.length, first: S.hi === 0, last: S.hands === 1, disc: bz ? 0 : S.disc, S, rng };
     const fire = (id) => { const e = $(`#joks .jk[data-j="${id}"]`); if (e) { e.classList.remove('fire'); void e.offsetWidth; e.classList.add('fire'); } return e; };
-    const fast = played.length + S.jok.length > 7 ? 0.7 : 1; let pitch = 1;
+    const bfChance = 0.06 + pas('bf') + (S.mode === 'caos' ? 0.17 : 0); let pitch = 1, bf = 0, again = pas('again') ? 1 : 0, gotGold = 0;
     for (const c of played) { if (!scIds.has(c.id)) continue; const el = $(`#felt .cd[data-id="${c.id}"]`);
       if (bad(c)) { el.classList.add('no'); floatAt(el, 'não pontua', 'mu'); await sleep(240 * fast); continue; }
-      const add = L.cardChips(c.r); chips += add; el.classList.add('hit'); floatAt(el, '+' + add, 'ch'); Snd.chip(pitch); pitch += 0.06; bump(vc); setT(); await sleep(230 * fast);
-      for (const j of S.jok) { const r = J[j.id].card && J[j.id].card(x, c); if (!r) continue; if (r.c) chips += r.c; if (r.m) mult += r.m; const je = fire(j.id); floatAt(je || el, r.c ? '+' + r.c : '+' + r.m + ' mult', r.c ? 'ch' : 'mu'); Snd.chip(pitch); bump(r.c ? vc : vm); setT(); await sleep(190 * fast); } }
+      const reps = again ? 2 : 1; again = 0;
+      for (let k = 0; k < reps; k++) {
+        if (k) { fire('fractal'); floatAt(el, 'de novo', 'ok'); await sleep(200 * fast); }
+        const add = L.cardChips(c.r); chips += add; el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); floatAt(el, '+' + add, 'ch'); Snd.chip(pitch); pitch += 0.06; bump(vc); setT(); await sleep(230 * fast);
+        if (S.bonus && S.bonus.k === 'naipe' && c.s === S.bonus.s) { mult += 4; floatAt(el, '+4 mult', 'ok'); bump(vm); setT(); await sleep(170 * fast); }
+        for (const j of S.jok) { const r = J[j.id].card && J[j.id].card(x, c); if (!r) continue; if (r.c) chips += r.c; if (r.m) mult += r.m; const je = fire(j.id); floatAt(je || el, r.c ? '+' + r.c : '+' + r.m + ' mult', r.c ? 'ch' : 'mu'); Snd.chip(pitch); bump(r.c ? vc : vm); setT(); await sleep(190 * fast); }
+        if (rng() < bfChance) { bf++; mult *= 1.5; el.classList.add('bfly'); burst(el, 12, 'leaf'); floatAt(el, bf > 1 ? `borboleta ×1,5 (${bf})` : 'borboleta ×1,5', 'bf'); Snd.chip(pitch + 0.5); buzz(25); bump(vm); setT(); await sleep(320 * fast); }
+      }
+      if (S.gold.includes(c.id)) { gotGold += 2; el.classList.add('paid'); floatAt(el, '+2 tampinhas', 'gold'); await sleep(200 * fast); }
+    }
+    if (bf >= 2) { floatAt(felt, bf >= 3 ? 'Tempestade' : 'Cascata', 'big bfb'); burst(felt, 26, 'leaf'); view.classList.add('shake'); setTimeout(() => view.classList.remove('shake'), 400); if (bf >= 3) { gotGold += 2; ach('temp'); } await sleep(520 * fast); }
     for (const j of S.jok) { const r = J[j.id].hand && J[j.id].hand(x, j); if (!r) continue; const je = fire(j.id);
       if (r.c) { chips += r.c; floatAt(je, '+' + r.c, 'ch'); bump(vc); } if (r.m) { mult += r.m; floatAt(je, '+' + r.m + ' mult', 'mu'); bump(vm); } if (r.x) { mult *= r.x; floatAt(je, '×' + String(r.x).replace('.', ',') + ' mult', 'mu'); bump(vm); }
+      if (r.big) { floatAt(felt, r.big, 'big bfb'); burst(felt, 22, 'leaf'); buzz([30, 30, 60]); await sleep(420 * fast); }
       Snd.chip(pitch); pitch += 0.06; setT(); await sleep(300 * fast); }
-    if (S.rule === 'ressaca' && x.first) { mult /= 2; floatAt(vm, 'ressaca: ÷2', 'mu'); setT(); await sleep(300); }
-    let total = Math.floor(chips * mult); if (S.rule === 'repete' && S.used.includes(cat)) { total = Math.floor(total / 2); floatAt(felt, 'repetida: metade', 'mu'); await sleep(300); }
-    S.used.push(cat); S.hi++; S.hands--; S.score += total; S.best = Math.max(S.best, total); S.total += total;
-    floatAt(felt, fmt(total), 'big'); Snd.stack(); buzz(total >= S.target / 2 ? 40 : 15); view.classList.add('shake'); setTimeout(() => view.classList.remove('shake'), 400);
-    const scEl = $('#sc'); scEl.textContent = fmt(S.score); bump(scEl); const g = $('#gl'); g.firstChild.style.setProperty('--p', clamp(S.score / S.target, 0, 1)); g.firstChild.classList.toggle('full', S.score >= S.target); g.classList.remove('hit'); void g.offsetWidth; g.classList.add('hit');
-    const tips = S.jok.reduce((a, j) => a + (J[j.id].played ? J[j.id].played() : 0), 0); if (tips) { S.money += tips; capsFly(felt, $('#money'), tips); }
-    ev('hand', { cat }); ev('big', { total }); hud(); await sleep(700);
+    if (S.hang) { mult /= 2; S.hang = false; floatAt(vm, 'ressaca da cachaça: ÷2', 'mu'); bump(vm); setT(); await sleep(320 * fast); }
+    if (S.arm && S.bar[S.arm] > 0) { const k = S.arm; S.bar[k]--; S.arm = null; const de = $(`#drinks [data-dr="${k}"]`) || felt;
+      if (k === 'ca') { mult *= 2.5; S.hang = true; floatAt(de, 'cachaça ×2,5', 'gold'); burst(de, 14, 'leaf'); buzz([20, 30, 40]); bump(vm); } else { chips = Math.floor(chips * 1.5); if (!bz && !hasR('semdesc')) { S.disc++; S.maxD = Math.max(S.maxD, S.disc); } floatAt(de, 'chope +50% fichas', 'gold'); bump(vc); }
+      Snd.handle(); setT(); await sleep(380 * fast); } else S.arm = null;
+    if (hasR('ressaca') && x.first) { mult /= 2; floatAt(vm, 'ressaca: ÷2', 'mu'); setT(); await sleep(300); }
+    let total = Math.floor(chips * mult); if (hasR('repete') && S.used.includes(cat)) { total = Math.floor(total / 2); floatAt(felt, 'repetida: metade', 'mu'); await sleep(300); }
+    S.jok.forEach((j) => J[j.id].after && J[j.id].after(j));
+    const before = S.score, heat = total / Math.max(1, S.target); S.used.push(cat); S.hi++; if (!bz) S.hands--; S.score += total; S.best = Math.max(S.best, total); S.total += total;
+    const calc = $('#calc'); calc.classList.toggle('hot', heat >= 0.5); floatAt(felt, fmt(total), 'big' + (heat >= 0.5 ? ' hot' : '')); Snd.stack(); if (heat >= 0.5) { Snd.handle(); burst(felt, 14, 'tok'); }
+    buzz(heat >= 0.5 ? [30, 30, 50] : 15); view.classList.add(heat >= 0.5 ? 'shake2' : 'shake'); setTimeout(() => view.classList.remove('shake', 'shake2'), 520);
+    const scEl = $('#sc'); countTo(scEl, before, S.score, bz ? 300 : 650); bump(scEl); glassTo(); const g = $('#gl'); g.classList.remove('hit'); void g.offsetWidth; g.classList.add('hit');
+    const tips = S.jok.reduce((a, j) => a + (J[j.id].played ? J[j.id].played() : 0), 0) + (bz ? 0 : gotGold); if (tips && !bz) { S.money += tips; capsFly(felt, $('#money'), Math.min(8, tips)); }
+    ev('hand', { cat }); ev('big', { total }); hud(); await sleep(bz ? 330 : 760); calc.classList.remove('hot');
     busy = false;
+    if (bz) { if (S.hi % 5 === 0) { for (let i = 0; i < 9; i++) S.lv[i] = (S.lv[i] || 1) + 1; floatAt(felt, 'Esquentou: todas as mãos +1 nível', 'ok'); } if (S.tLeft <= 0) return lose(); draw(); felt.innerHTML = ''; renderHand(); return; }
     if (S.score >= S.target) return win();
-    if (S.hands < 1) return lose();
+    if (S.hands < 1 || (!S.hand.length && !S.deck.length)) return lose();
     draw(); save(); felt.innerHTML = ''; renderHand(); Snd.flip();
   }
 
   /* ---------- fim de mesa ---------- */
   function win() {
-    const m = MESAS[S.mesa], left = S.hands, juro = Math.min(5 + pas('cap'), Math.floor(S.money / 5)), gain = m.pay + left + juro, boss = S.mesa === 2;
+    app.classList.remove('tense');
+    const m = MESAS[S.mesa], left = S.hands, juro = Math.min(5 + pas('cap'), Math.floor(S.money / 5)), over = S.score >= S.target * 5 ? 4 : S.score >= S.target * 2 ? 2 : 0, extra = pas('pay'), gain = m.pay + left + juro + over + extra, boss = S.mesa === 2;
     S.jok.forEach((j) => J[j.id].win && J[j.id].win(j)); S.beaten++;
-    ev('mesas'); if (left >= 2) ev('sobra'); if (S.noDisc && S.rule !== 'semdesc') ev('semdesc'); if (boss) ev('boss'); xp(boss ? 25 : 12);
-    Snd.handle(); buzz([30, 40, 60]);
+    ev('mesas'); if (left >= 2) ev('sobra'); if (S.noDisc && !hasR('semdesc')) ev('semdesc'); if (boss) ev('boss'); if (over) ach('transb'); xp(boss ? 25 : 12);
+    Snd.handle(); buzz([30, 40, 60]); const gl = $('#gl'); if (gl) burst(gl, over ? 30 : 16, 'tok');
+    const li = (t, v, sm) => `<div class="li"><div class="t">${t}${sm ? `<small>${sm}</small>` : ''}</div><div class="v">+${v}</div></div>`;
     const b = sheet(`<div class="pop"><div class="p-bottle">${BAR.bottle()}</div><i class="p-foam"></i><div class="p-cap">${BAR.cap()}</div><div class="p-opener">${BAR.opener()}</div></div>
       <h2>${boss ? 'Saideira vencida.' : 'Mesa batida.'}</h2><p><b>${fmt(S.score)}</b> pontos contra a meta de ${fmt(S.target)}.</p>
-      <div class="li"><div class="t">${m.n}</div><div class="v">+${m.pay}</div></div>${left ? `<div class="li"><div class="t">${left} ${left === 1 ? 'mão sobrando' : 'mãos sobrando'}</div><div class="v">+${left}</div></div>` : ''}${juro ? `<div class="li"><div class="t">Juros<small>1 a cada 5 tampinhas guardadas</small></div><div class="v">+${juro}</div></div>` : ''}
+      ${li(m.n, m.pay)}${left ? li(`${left} ${left === 1 ? 'mão sobrando' : 'mãos sobrando'}`, left) : ''}${juro ? li('Juros', juro, '1 a cada 5 tampinhas guardadas') : ''}${over ? li('Transbordou', over, over === 4 ? 'cinco vezes a meta' : 'o dobro da meta') : ''}${extra ? li('Juros compostos', extra) : ''}
       <button class="btn" id="w-go">Ir pro boteco · +${gain} tampinhas</button>`, true);
+    const gift = []; if (over && S.bar.ch < 2) { S.bar.ch++; gift.push('um chope por transbordar'); } if (boss && S.bar.ca < 2) { S.bar.ca++; gift.push('uma cachaça pela saideira'); } if (gift.length) b.querySelector('#w-go').insertAdjacentHTML('beforebegin', `<p>A casa mandou <b>${gift.join('</b> e <b>')}</b>.</p>`);
     S.money += gain; if (S.money >= 25) ach('rico');
-    if (boss) { S.fase++; S.mesa = 0; ev('fase', S.fase); } else S.mesa++;
+    if (boss) { S.fase++; S.mesa = 0; ev('fase', S.fase); if (S.mode === 'caos' && S.fase >= 3) ach('caos3'); } else S.mesa++;
     record(); S.stage = 'shop'; S.shop = null; save();
-    b.querySelector('#w-go').onclick = () => { closeSheet(); shop(); };
+    b.querySelector('#w-go').onclick = () => { closeSheet(); wipe(shop); };
   }
   function record() {
-    M.best.fase = Math.max(M.best.fase, S.fase); M.best.hand = Math.max(M.best.hand, S.best); M.best.total = Math.max(M.best.total, S.total);
-    if (S.daily) { const d = M.daily[S.daily] || { p: 0, hand: 0 }; d.p = Math.max(d.p, S.beaten); d.hand = Math.max(d.hand, S.best); M.daily[S.daily] = d; const ks = Object.keys(M.daily).sort(); while (ks.length > 14) delete M.daily[ks.shift()]; }
+    const nw = [];
+    if (S.mode === 'blitz') { const d = M.blitz[S.daily] || (M.blitz[S.daily] = { t: 0 }); if (S.score > M.rec.blitz.t) { if (M.rec.blitz.t) nw.push('recorde no Relâmpago'); M.rec.blitz.t = S.score; } d.t = Math.max(d.t, S.score); M.rec.blitz.h = Math.max(M.rec.blitz.h, S.best); if (S.score >= 50000) ach('blitz50'); }
+    else if (S.mode === 'caos') { M.rec.caos.p = Math.max(M.rec.caos.p, S.beaten); M.rec.caos.h = Math.max(M.rec.caos.h, S.best); }
+    else { M.best.fase = Math.max(M.best.fase, S.fase); M.best.total = Math.max(M.best.total, S.total); M.best.p = Math.max(M.best.p || 0, S.beaten); }
+    M.best.hand = Math.max(M.best.hand, S.best);
+    if (S.mode !== 'blitz') { const mm = M.month[mo()] || (M.month[mo()] = { t: 0, h: 0 }); if (S.total > mm.t) { if (mm.t && S.stage !== 'mesa') nw.push('mes'); mm.t = S.total; mm.h = Math.max(mm.h, S.best); mm.p = S.beaten; mm.m = S.mode; } const ks = Object.keys(M.month).sort(); while (ks.length > 3) delete M.month[ks.shift()]; }
+    if (S.mode === 'dia') { const d = M.daily[S.daily] || (M.daily[S.daily] = { p: 0, hand: 0 }); d.p = Math.max(d.p, S.beaten); d.hand = Math.max(d.hand, S.best); }
+    [M.daily, M.blitz].forEach((o) => { const ks = Object.keys(o).sort(); while (ks.length > 14) delete o[ks.shift()]; });
+    return nw;
   }
   const where = (beaten) => `fase ${Math.floor(beaten / 3) + 1}, mesa ${(beaten % 3) + 1}`;
   function lose() {
-    record(); S.stage = 'over'; const s = S; M.save = null; xp(5 + s.beaten * 2); persist(); Snd.thud(); buzz(120);
-    const txt = `LIS na Mesa${s.daily ? ' · Mesa do dia ' + brDate(s.daily) : ''}\nCheguei na ${where(s.beaten)}\nMelhor mão: ${fmt(s.best)} pontos\nMesas batidas: ${s.beaten}`;
-    show('home', `<div class="top">${LG.logo}<div class="where"></div></div><div class="hero"><div class="deco">${BAR.glass()}${BAR.cap(BAR.C.red)}</div><p class="tag">_fim de run</p><h1 class="h1">A conta chegou.</h1><p class="sub">Faltaram ${fmt(s.target - s.score)} pontos na ${MESAS[s.mesa].n.toLowerCase()} da fase ${s.fase}.</p>
-      <div class="stats"><div class="panel"><span class="lbl">Chegou até</span><b class="num">Fase ${s.fase}</b></div><div class="panel"><span class="lbl">Melhor mão</span><b class="num">${fmt(s.best)}</b></div><div class="panel"><span class="lbl">Mesas batidas</span><b class="num">${s.beaten}</b></div><div class="panel"><span class="lbl">Recorde</span><b class="num">Fase ${M.best.fase}</b></div></div></div>
-      <div class="col"><button class="btn" id="o-again">${s.daily ? 'Tentar a Mesa do dia de novo' : 'Nova run'}</button><div class="row"><button class="btn ghost" id="o-share">Mandar pro time</button><button class="btn ghost" id="o-home">Início</button></div></div>`);
-    $('.deco .bar-glass').style.setProperty('--p', 0.12);
-    $('#o-again').onclick = () => newRun(!!s.daily); $('#o-home').onclick = home; $('#o-share').onclick = () => share(txt);
+    clearInterval(clock); app.classList.remove('tense');
+    const bz = isBlitz(), prevHand = M.best.hand, prevP = S.mode === 'caos' ? M.rec.caos.p : S.mode === 'dia' ? ((M.daily[S.daily] || {}).p || 0) : (M.best.p || 0), prevT = M.rec.blitz.t;
+    const prevM = myMonth().t; S.stage = 'over'; record(); const s = S; if (!bz) M.save = null; xp(bz ? 5 + Math.min(40, Math.floor(s.score / 2500)) : 5 + s.beaten * 2); persist(); Snd.thud(); buzz(120);
+    const recs = []; if (bz ? s.score > prevT && prevT > 0 : s.beaten > prevP && prevP > 0) recs.push('Novo recorde seu'); if (s.best > prevHand && prevHand > 0) recs.push('Sua melhor mão até hoje'); if (!bz && s.total > prevM && prevM > 0) recs.push('Sua melhor pontuação do mês'); const ldm = monthLeader();
+    const res = result(s), me = { n: M.name || 'Você', m: s.mode, d: s.daily, p: s.beaten, h: s.best, t: s.score }, ahead = Object.values(M.riv).filter((r) => r.m === s.mode && (r.d || null) === (s.daily || null) && better(r, me, s.mode)).sort((a, b) => (better(a, b, s.mode) ? 1 : -1))[0];
+    wipe(() => { show('home over', `<div class="top">${LG.logo}<div class="where"><b>${MODES[s.mode]}</b>${s.daily ? brDate(s.daily) : ''}</div></div><div class="hero"><p class="tag">${bz ? '_acabou o tempo' : '_fim de run'}</p><h1 class="h1">${fmt(bz ? s.score : s.total)} pontos</h1><p class="sub">${bz ? `${s.hi} mãos em 3 minutos.` : `A conta chegou na ${where(s.beaten)}. ` + `Faltaram ${fmt(s.target - s.score)} pontos na ${MESAS[s.mesa].n.toLowerCase()} da fase ${s.fase}.`}</p>
+      ${recs.map((r) => `<div class="rec">${r}</div>`).join('')}
+      <div class="stats">${res.stats.map((x) => `<div class="panel"><span class="lbl">${x[0]}</span><b class="num">${x[1]}</b></div>`).join('')}</div>
+      ${!bz && ldm ? `<p class="sub riv">${ldm.t > myMonth().t ? `Faltam <b>${fmt(ldm.t - myMonth().t + 1)}</b> pontos para tirar o prêmio de ${ldm.n}.` : 'Você lidera o prêmio do mês no seu placar.'}</p>` : ''}
+      ${ahead ? `<p class="sub riv">${ahead.n} ainda está na frente: <b>${s.mode === 'blitz' ? fmt(ahead.t) + ' pontos' : where(ahead.p)}</b>.</p>` : Object.values(M.riv).some((r) => r.m === s.mode && (r.d || null) === (s.daily || null)) ? '<p class="sub ok">Você passou todo mundo do seu placar neste modo.</p>' : ''}</div>
+      <div class="col"><button class="btn" id="o-share">Mandar pro time</button><div class="row"><button class="btn alt" id="o-again">Jogar de novo</button><button class="btn ghost" id="o-home">Início</button></div></div>`);
+      if (recs.length) setTimeout(() => { burst($('.h1'), 30, 'tok'); Snd.handle(); }, 500);
+      $('#o-again').onclick = () => (s.mode === 'blitz' ? newBlitz() : newRun(s.mode)); $('#o-home').onclick = () => wipe(home); $('#o-share').onclick = () => shareResult(res); });
   }
-  async function share(txt) {
-    try { if (navigator.share) { await navigator.share({ text: txt }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
-    try { await navigator.clipboard.writeText(txt); toast('Resultado copiado. Cole no grupo do time.', false); } catch (e) { sheet(`<h2>Copie e mande pro time</h2><p style="white-space:pre-line;-webkit-user-select:text;user-select:text;color:var(--text)">${txt}</p><button class="btn ghost" onclick="document.getElementById('sheet').classList.remove('on')">Fechar</button>`); }
+
+  /* ---------- placar entre colegas: o resultado viaja no link ou em um código ---------- */
+  const better = (a, b, mode) => (mode === 'blitz' || mode === 'mes' ? a.t > b.t : a.p > b.p || (a.p === b.p && a.h > b.h));
+  function result(s) {
+    const bz = s.mode === 'blitz', tries = s.mode === 'dia' ? (M.daily[s.daily] || {}).tries : bz ? (M.blitz[s.daily] || {}).tries : 0;
+    return { name: M.name || 'Alguém do LIS', mode: s.mode, date: s.daily, head: fmt(bz ? s.score : s.total), sub: bz ? 'pontos em 3 minutos' : `pontos · chegou na ${where(s.beaten)}`,
+      stats: bz ? [['Total', fmt(s.score)], ['Melhor mão', fmt(s.best)], ['Mãos jogadas', s.hi], ['Tentativa de hoje', tries || 1]] : [['Chegou até', 'Fase ' + s.fase], ['Melhor mão', fmt(s.best)], ['Mesas batidas', s.beaten], [s.mode === 'dia' ? 'Tentativa de hoje' : 'Melhor do mês', s.mode === 'dia' ? tries || 1 : fmt(Math.max(myMonth().t, s.total))]],
+      jok: s.jok.map((j) => J[j.id].n), data: { n: M.name || 'Alguém do LIS', m: s.mode, d: s.daily || null, p: s.beaten, h: s.best, t: bz ? s.score : s.total, x: tries || 0, mo: mo() } };
+  }
+  const sig = (o) => hash([o.n, o.m, o.d || '', o.p, o.h, o.t, o.mo || '', 'boteco-do-lis'].join('|')).toString(36);
+  const enc = (o0) => { const o = Object.assign({}, o0); o.k = sig(o); return enc0(o); };
+  const enc0 = (o) => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const dec = (c) => { try { const o = JSON.parse(decodeURIComponent(escape(atob(c.replace(/-/g, '+').replace(/_/g, '/'))))); return o && typeof o.n === 'string' && MODES[o.m] && Number.isFinite(o.p) && Number.isFinite(o.h) && Number.isFinite(o.t) && o.k === sig(o) ? { mo: typeof o.mo === 'string' ? o.mo.slice(0, 7) : null, n: o.n.slice(0, 18).replace(/[<>&"]/g, ''), m: o.m, d: typeof o.d === 'string' ? o.d.slice(0, 10) : null, p: Math.max(0, Math.floor(o.p)), h: Math.max(0, Math.floor(o.h)), t: Math.max(0, Math.floor(o.t)), x: Math.floor(o.x) || 0 } : null; } catch (e) { return null; } };
+  function addRival(r) { if (!r || (M.name && r.n === M.name)) return null; const k = r.n + '|' + r.m + '|' + (r.d || ''), old = M.riv[k]; if (!old || better(r, old, r.m)) M.riv[k] = r;
+    if (r.m !== 'blitz' && r.mo) { const km = r.n + '|mes|' + r.mo, om = M.riv[km]; if (!om || r.t > om.t) M.riv[km] = { n: r.n, m: 'mes', d: r.mo, t: r.t, h: r.h, p: r.p }; }
+    const cut = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10); Object.keys(M.riv).forEach((q) => { const e = M.riv[q]; if (e.m === 'mes' ? e.d < cut.slice(0, 7) && e.d !== mo() : e.d && e.d < cut) delete M.riv[q]; }); persist(); return r; }
+  const rivalLine = (r) => (r.m === 'blitz' ? `${fmt(r.t)} pontos no Relâmpago` : `${where(r.p)} ${r.m === 'dia' ? 'na Mesa do dia' : r.m === 'caos' ? 'no Caos' : 'no Clássico'}`);
+  function shareText(res) { const base = /^https?:/.test(location.protocol) ? location.origin + location.pathname : '', c = enc(res.data);
+    return `${res.name} no LIS na Mesa · ${MODES[res.mode]}${res.date ? ' ' + brDate(res.date) : ''}\n${res.head} ${res.sub} · melhor mão ${res.stats[1][1]}\nBate essa?\n${base ? base + '#r=' + c : 'Código para o placar: ' + c}`; }
+  const svgImg = (svg) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.includes('xmlns=') ? svg : svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ')); });
+  async function cardPNG(res) {
+    const W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d'), F = (w, s, it) => `${it ? 'italic ' : ''}${w} ${s}px Archivo, Arial, sans-serif`;
+    try { await document.fonts.load(F(800, 60)); await document.fonts.load(F(900, 60, true)); } catch (e) { /* segue com a fonte que houver */ }
+    c.fillStyle = '#170B1F'; c.fillRect(0, 0, W, H);
+    let g = c.createRadialGradient(900, 0, 0, 900, 0, 900); g.addColorStop(0, 'rgba(120,43,144,.75)'); g.addColorStop(1, 'rgba(120,43,144,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    g = c.createRadialGradient(0, H, 0, 0, H, 800); g.addColorStop(0, 'rgba(120,43,144,.55)'); g.addColorStop(1, 'rgba(120,43,144,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    c.lineWidth = 2.5; for (let k = 0; k < 2; k++) for (let i = 1; i <= 9; i++) { const R = i * 110, px = k ? 930 : 120, py = k ? 1150 : 260; c.beginPath(); for (let j = 0; j <= 48; j++) { const a = (6.2832 * j) / 48, m = 1 + 0.16 * Math.sin(a * 3 + k * 2 + i * 0.35) + 0.07 * Math.sin(a * 5 - i * 0.6); c[j ? 'lineTo' : 'moveTo'](px + R * m * Math.cos(a), py + R * m * 0.85 * Math.sin(a)); } c.closePath(); c.strokeStyle = `rgba(197,150,218,${i % 3 ? 0.1 : 0.2})`; c.stroke(); }
+    const fit = (t, w, s, max) => { let z = s; do { c.font = F(w, z); z -= 4; } while (c.measureText(t).width > max && z > 30); };
+    const rr = (x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
+    const logo = await svgImg(LG.logo.replace(/<g class="lg-back">[\s\S]*?<\/g>/, '').replace('<g class="lg-up">', '<g class="lg-up" transform="translate(0 -36) rotate(-7 0 -108)">')); if (logo) c.drawImage(logo, 64, 56, 430, 430 / LG.ratio);
+    c.textAlign = 'right'; c.fillStyle = '#C596DA'; c.font = F(700, 40); c.fillText(MODES[res.mode], W - 70, 130); c.fillStyle = '#BBABC6'; c.font = F(500, 34); c.fillText(res.date ? brDate(res.date) + '/' + res.date.slice(0, 4) : new Date().toLocaleDateString('pt-BR'), W - 70, 180);
+    c.textAlign = 'left'; c.fillStyle = '#FBF8F4'; fit(res.name, 800, 84, 940); c.fillText(res.name, 70, 400);
+    c.save(); c.translate(70, 450); rr(0, 0, 940, 330, 44); c.fillStyle = '#FBF8F4'; c.fill(); c.fillStyle = '#1D1024'; fit(res.head, 900, 210, 860); c.textBaseline = 'alphabetic'; c.fillText(res.head, 40, 210); c.fillStyle = '#782B90'; c.font = F(700, 42); c.fillText(res.sub, 44, 282); c.restore();
+    res.stats.forEach((s, i) => { const x = 70 + (i % 2) * 480, y = 812 + Math.floor(i / 2) * 150; rr(x, y, 460, 130, 28); c.fillStyle = 'rgba(36,19,47,.9)'; c.fill(); c.strokeStyle = 'rgba(255,255,255,.14)'; c.lineWidth = 2; c.stroke(); c.fillStyle = '#BBABC6'; c.font = F(500, 30); c.fillText(s[0], x + 28, y + 46); c.fillStyle = '#FBF8F4'; fit(String(s[1]), 800, 58, 400); c.fillText(String(s[1]), x + 28, y + 106); });
+    if (res.jok.length) { let x = 70; const y = 1126; c.font = F(700, 30); res.jok.slice(0, 5).forEach((n) => { const w = c.measureText(n).width + 40; if (x + w > 760) return; rr(x, y, w, 54, 27); c.fillStyle = '#782B90'; c.fill(); c.fillStyle = '#FBF8F4'; c.fillText(n, x + 20, y + 38); x += w + 12; }); }
+    c.save(); c.translate(70, 1296); c.rotate(-0.045); rr(-20, -66, 470, 96, 18); c.fillStyle = '#ED1C24'; c.fill(); c.fillStyle = '#FBF8F4'; c.font = F(900, 66, true); c.fillText('Bate essa?', 6, 6); c.restore();
+    const bt = await svgImg(BAR.bottle()), gl = await svgImg(BAR.glass()); if (bt) c.drawImage(bt, 812, 1112, 62, 221); if (gl) c.drawImage(gl, 884, 1150, 128, 182);
+    return new Promise((ok) => cv.toBlob((b) => ok(b), 'image/png'));
+  }
+  async function shareResult(res) {
+    const txt = shareText(res); let blob = null; try { blob = await cardPNG(res); } catch (e) { blob = null; }
+    const file = blob ? new File([blob], 'lis-na-mesa.png', { type: 'image/png' }) : null;
+    try { if (file && navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: txt }); return; } if (!file && navigator.share) { await navigator.share({ text: txt }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    const url = blob ? URL.createObjectURL(blob) : '';
+    const b = sheet(`<h2>Mandar pro time</h2>${url ? `<img class="shot" src="${url}" alt="Cartão com o seu resultado">` : ''}<p>Salve a imagem e mande no grupo junto com o texto. Quem abrir o link já vê o seu resultado no placar.</p>${url ? `<a class="btn" href="${url}" download="lis-na-mesa.png">Baixar a imagem</a>` : ''}<button class="btn alt" id="s-copy">Copiar o texto</button><button class="btn ghost" id="s-x">Fechar</button>`);
+    b.querySelector('#s-x').onclick = closeSheet; b.querySelector('#s-copy').onclick = async () => { try { await navigator.clipboard.writeText(txt); toast('Texto copiado.', false); } catch (e) { const t = document.createElement('textarea'); t.value = txt; b.appendChild(t); t.select(); try { document.execCommand('copy'); toast('Texto copiado.', false); } catch (e2) { /* fica visível para copiar à mão */ } } };
+  }
+  function boardSheet() {
+    const d = today(), me = M.name || 'Você', rows = (mode, date, mine) => { const l = Object.values(M.riv).filter((r) => r.m === mode && (r.d || null) === (date || null)); if (mine) l.push(Object.assign({ me: 1, n: me, m: mode }, mine)); l.sort((a, b) => (better(a, b, mode) ? -1 : 1));
+      return l.length ? l.map((r, i) => `<div class="li ${r.me ? 'me' : ''}"><div class="v pos">${i + 1}º</div><div class="t">${r.n}<small>melhor mão ${fmt(r.h)}${r.x ? ' · tentativa ' + r.x : ''}</small></div><div class="v">${mode === 'blitz' ? fmt(r.t) : where(r.p)}</div></div>`).join('') : '<p>Ninguém aqui ainda.</p>'; };
+    const dd = M.daily[d], bb = M.blitz[d];
+    const b = sheet(`<h2>Placar do time</h2><p>Não existe servidor: o placar se monta com os resultados que vocês mandam uns para os outros. Abrir o link de um colega já coloca o resultado dele aqui.</p>
+      <div class="sec">Prêmio de ${mesNome()} · maior pontuação em uma run</div>${(() => { const l = Object.values(M.riv).filter((r) => r.m === 'mes' && r.d === mo()).map((r) => Object.assign({}, r)); if (myMonth().t) l.push({ me: 1, n: me, t: myMonth().t, h: myMonth().h, p: myMonth().p || 0 }); l.sort((a, b) => b.t - a.t); return l.length ? l.map((r, i) => `<div class="li ${r.me ? 'me' : ''}"><div class="v pos">${i + 1}º</div><div class="t">${r.n}<small>${where(r.p)} · melhor mão ${fmt(r.h)}</small></div><div class="v">${fmt(r.t)}</div></div>`).join('') : '<p>Ninguém pontuou neste mês ainda.</p>'; })()}<p>Vale a melhor run de Clássico, Mesa do dia ou Caos. Faltam ${diasMes()} ${diasMes() === 1 ? 'dia' : 'dias'}.</p>
+      <div class="sec">Mesa do dia · ${brDate(d)}</div>${rows('dia', d, dd && dd.tries ? { p: dd.p, h: dd.hand, t: 0, x: dd.tries } : null)}
+      <div class="sec">Relâmpago · ${brDate(d)}</div>${rows('blitz', d, bb && bb.t ? { p: 0, h: M.rec.blitz.h, t: bb.t, x: bb.tries } : null)}
+      <div class="sec">Clássico · recordes</div>${rows('classico', null, M.best.fase ? { p: M.best.p || Math.max(0, (M.best.fase - 1) * 3), h: M.best.hand, t: 0 } : null)}
+      <div class="sec">Caos · recordes</div>${rows('caos', null, M.rec.caos.p ? { p: M.rec.caos.p, h: M.rec.caos.h, t: 0 } : null)}
+      <input id="b-code" class="inp" placeholder="Cole aqui o link ou o código de um colega" autocomplete="off"><button class="btn alt" id="b-add">Adicionar ao placar</button><button class="btn ghost" id="b-x">Fechar</button>`);
+    b.querySelector('#b-x').onclick = closeSheet;
+    b.querySelector('#b-add').onclick = () => { const v = b.querySelector('#b-code').value.trim(), c = (v.match(/[#?&]r=([\w-]+)/) || v.match(/([\w-]{24,})\s*$/) || [])[1], r = addRival(dec(c || '')); if (r) { toast(`<b>${r.n}</b> entrou no placar<small>${rivalLine(r)}</small>`); boardSheet(); } else toast('Não reconheci esse código.', false); };
   }
 
   /* ---------- boteco ---------- */
   function stock() {
     const r = L.mulberry32(S.seed + S.fase * 4001 + S.mesa * 409 + (S.shop ? S.shop.re + 1 : 0) * 97 + S.beaten * 13), own = new Set(S.jok.map((j) => j.id));
-    const pool = Object.keys(J).filter((k) => !own.has(k)), js = []; while (js.length < 2 && pool.length) js.push(pool.splice(Math.floor(r() * pool.length), 1)[0]);
+    const pool = Object.keys(J).filter((k) => !own.has(k)), js = []; while (js.length < 3 && pool.length) js.push(pool.splice(Math.floor(r() * pool.length), 1)[0]);
     const w = [0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 7, 8, 1, 2], ups = []; while (ups.length < 2) { const c = w[Math.floor(r() * w.length)]; if (!ups.includes(c)) ups.push(c); }
     return { re: S.shop ? S.shop.re + 1 : 0, items: js.map((id) => ({ k: 'j', id })).concat(ups.map((cat) => ({ k: 'u', cat }))) };
   }
   const priceOf = (it) => (it.k === 'j' ? J[it.id].c : 3 + ((S.lv[it.cat] || 1) - 1));
-  function shop() {
+  function shop(keep) {
     if (!S.shop) { S.shop = stock(); save(); }
-    const rule = S.mesa === 2 ? ruleFor(S.seed, S.fase) : null, m = MESAS[S.mesa], reCost = 2 + S.shop.re;
-    const offer = (it, i) => { const p = priceOf(it), sold = it.sold;
-      if (it.k === 'j') return `<div class="panel offer ${sold ? 'sold' : ''}">${jcard(it.id)}<div class="inf"><b>${J[it.id].n}${J[it.id].t ? ' · time' : ''}</b><span>${jdesc(it.id)}</span></div><button class="btn sm price" data-buy="${i}" ${sold || S.money < p || S.jok.length >= 5 ? 'disabled' : ''}>${sold ? 'levou' : p}</button></div>`;
-      const v = hv(it.cat); return `<div class="panel offer ${sold ? 'sold' : ''}"><div class="up">${BAR.bottle()}</div><div class="inf"><b>Rodada de ${L.HANDS[it.cat].name.toLowerCase()}</b><span>Sobe para o nível ${v.lv + 1}: +${UP[it.cat][0]} fichas e +${UP[it.cat][1]} mult. Hoje vale ${v.chips} × ${v.mult}.</span></div><button class="btn sm alt price" data-buy="${i}" ${sold || S.money < p ? 'disabled' : ''}>${sold ? 'paga' : p}</button></div>`; };
-    show('shop', `<div class="top">${LG.logo}<div class="where"><b>Boteco</b>entre uma mesa e outra</div><div class="money" id="money">${BAR.cap(BAR.C.red, BAR.C.paper, false)}<b class="num">${S.money}</b></div><button class="ic" id="b-menu" aria-label="Menu">≡</button></div>
+    const p = plan(S.fase, S.mesa), boss = plan(S.fase, 2), m = MESAS[S.mesa], reCost = 2 + S.shop.re;
+    const offer = (it, i) => { const pr = priceOf(it), sold = it.sold;
+      if (it.k === 'j') return `<div class="panel offer ${sold ? 'sold' : ''}">${jcard(it.id)}<div class="inf"><b>${J[it.id].n}${J[it.id].t ? ' · time' : ''}</b><span>${jdesc(it.id)}</span></div><button class="btn sm price" data-buy="${i}" ${sold || S.money < pr || S.jok.length >= 5 ? 'disabled' : ''}>${sold ? 'levou' : pr}</button></div>`;
+      const v = hv(it.cat); return `<div class="panel offer ${sold ? 'sold' : ''}"><div class="up">${BAR.bottle()}</div><div class="inf"><b>Rodada de ${L.HANDS[it.cat].name.toLowerCase()}</b><span>Sobe para o nível ${v.lv + 1}: +${UP[it.cat][0]} fichas e +${UP[it.cat][1]} mult. Hoje vale ${v.chips} × ${v.mult}.</span></div><button class="btn sm alt price" data-buy="${i}" ${sold || S.money < pr ? 'disabled' : ''}>${sold ? 'paga' : pr}</button></div>`; };
+    const html = `<div class="top">${LG.logo}<div class="where"><b>Boteco</b>entre uma mesa e outra</div><div class="money" id="money">${BAR.cap(BAR.C.red, BAR.C.paper, false)}<b class="num">${S.money}</b></div><button class="ic" id="b-menu" aria-label="Menu">≡</button></div>
       <div class="scroll"><div class="sec">Suas cartas (${S.jok.length} de 5) · toque para ver ou vender</div><div class="joks" id="joks"></div>
       <div class="sec">Cartas na prateleira</div>${S.shop.items.map((it, i) => (it.k === 'j' ? offer(it, i) : '')).join('') || '<p class="lbl">Você já tem todas.</p>'}
+      <div class="sec">Balcão: até 2 de cada no bolso</div>${['ch', 'ca'].map((k) => `<div class="panel offer"><div class="up">${DRINK[k].ico}</div><div class="inf"><b>${DRINK[k].n} · você tem ${S.bar[k]}</b><span>${DRINK[k].d}</span></div><button class="btn sm alt price" data-dr="${k}" ${S.money < DRINK[k].c || S.bar[k] >= 2 ? 'disabled' : ''}>${S.bar[k] >= 2 ? 'cheio' : DRINK[k].c}</button></div>`).join('')}
       <div class="sec">Rodadas: sobem o nível de uma mão</div>${S.shop.items.map((it, i) => (it.k === 'u' ? offer(it, i) : '')).join('')}
-      <button class="btn ghost sm" id="b-re" ${S.money < reCost ? 'disabled' : ''}>Trocar a prateleira · ${reCost} tampinhas</button></div>
-      <div class="panel next"><div class="inf"><b>Fase ${S.fase} · ${m.n}</b><span>meta ${fmt(targetOf(S.fase, S.mesa, rule))}</span>${rule ? `<span class="rule">${RULES[rule].t}</span>` : ''}</div><button class="btn" id="b-next">Sentar</button></div>`);
-    renderJoks(); $('#b-menu').onclick = menu; $('#b-next').onclick = () => { Snd.flip(); startMesa(); };
+      <button class="btn ghost sm" id="b-re" ${S.money < reCost ? 'disabled' : ''}>Trocar a prateleira · ${reCost} tampinhas</button>
+      ${S.mesa < 2 ? `<div class="sec">Saideira desta fase</div><p class="lbl bad">${boss.rules.map((r) => RULES[r].t).join(' ')}</p>` : ''}</div>
+      <div class="panel next"><div class="inf"><b>Fase ${S.fase} · ${m.n}</b><span>meta ${fmt(p.target)}</span>${p.rules.map((r) => `<span class="rule">${RULES[r].t}</span>`).join('')}${p.bonus ? `<span class="rule ok">${bonusTxt(p.bonus)}</span>` : ''}</div><button class="btn" id="b-next">Sentar</button></div>`;
+    if (keep) { const sc = $('.scroll').scrollTop; view.className = 'shop'; view.innerHTML = html; $('.scroll').scrollTop = sc; } else show('shop', html);
+    renderJoks(); $('#b-menu').onclick = menu; $('#b-next').onclick = () => wipe(startMesa);
     $('#joks').onclick = (e) => { const el = e.target.closest('.jk[data-j]'); if (el) jokSheet(el.dataset.j, true); };
-    $('#b-re').onclick = () => { S.money -= reCost; S.shop = stock(); save(); Snd.shuffle(); shop(); };
-    $$('[data-buy]').forEach((b) => { b.onclick = () => { const it = S.shop.items[+b.dataset.buy], p = priceOf(it); if (S.money < p) return; S.money -= p; it.sold = true; Snd.stack(); buzz(20);
+    $('#b-re').onclick = () => { S.money -= reCost; S.shop = stock(); save(); Snd.shuffle(); shop(true); };
+    $$('.offer [data-dr]').forEach((b) => { b.onclick = () => { const k = b.dataset.dr; if (S.money < DRINK[k].c || S.bar[k] >= 2) return; S.money -= DRINK[k].c; S.bar[k]++; Snd.stack(); buzz(20); burst(b, 8, 'tok'); save(); shop(true); }; });
+    $$('[data-buy]').forEach((b) => { b.onclick = () => { const it = S.shop.items[+b.dataset.buy], pr = priceOf(it); if (S.money < pr) return; S.money -= pr; it.sold = true; Snd.stack(); buzz(20); burst(b, 8, 'tok');
       if (it.k === 'j') { S.jok.push({ id: it.id }); ev('compra'); if (S.jok.filter((j) => J[j.id].t === 'time').length >= 5) ach('time'); } else { S.lv[it.cat] = (S.lv[it.cat] || 1) + 1; ev('rodada'); }
-      save(); const sc = $('.scroll').scrollTop; shop(); $('.scroll').scrollTop = sc; }; });
+      save(); shop(true); const nj = it.k === 'j' && $(`#joks .jk[data-j="${it.id}"]`); if (nj) nj.classList.add('fire'); }; });
   }
   function jokSheet(id, sell) {
     const j = S.jok.find((q) => q.id === id), v = Math.floor(J[id].c / 2);
     const b = sheet(`<div style="display:flex;gap:14px;align-items:center"><div style="width:96px;height:126px;flex:none;display:flex">${jcard(id)}</div><div><h2>${J[id].n}</h2><p>${jdesc(id, j)}</p></div></div>${sell ? `<button class="btn alt" id="j-sell">Vender por ${v} tampinhas</button>` : ''}<button class="btn ghost" id="j-x">Fechar</button>`);
-    b.querySelector('#j-x').onclick = closeSheet; if (sell) b.querySelector('#j-sell').onclick = () => { S.jok = S.jok.filter((q) => q.id !== id); S.money += v; save(); closeSheet(); Snd.slide(); shop(); };
+    b.querySelector('#j-x').onclick = closeSheet; if (sell) b.querySelector('#j-sell').onclick = () => { S.jok = S.jok.filter((q) => q.id !== id); S.money += v; save(); closeSheet(); Snd.slide(); shop(true); };
   }
 
   /* ---------- início e folhas ---------- */
+  let confirmNew = false;
   function home() {
-    const lv = level(), q = quests(), dn = q.l.filter((x) => x.done).length, d = M.daily[today()];
-    show('home', `<div class="hero"><div style="height:30px"></div>${LG.logo}<div class="deco">${BAR.bottle()}${BAR.glass()}${BAR.cap(BAR.C.red)}${BAR.cap(BAR.C.purple)}${BAR.opener()}</div><p class="sub">Monte mãos de pôquer, bata a meta de cada mesa e veja até que fase o time aguenta.</p></div>
-      <button class="panel lvl" id="h-lvl"><div class="r"><b>${lv.name}</b><span class="lbl">${lv.next ? M.xp + ' de ' + lv.next[0] + ' XP' : M.xp + ' XP'}</span></div><div class="pb"><i style="width:${lv.p * 100}%"></i></div></button>
-      <div class="col">${M.save ? `<button class="btn" id="h-cont">Continuar · fase ${M.save.fase}</button>` : ''}<button class="btn ${M.save ? 'alt' : ''}" id="h-new">Nova run</button><button class="btn ${M.save ? 'ghost' : 'alt'}" id="h-day">Mesa do dia${d ? ' · ' + where(d.p) : ''}</button>
-      <div class="row"><button class="btn ghost sm" id="h-q">Missões ${dn}/3</button><button class="btn ghost sm" id="h-rec">Recordes</button><button class="btn ghost sm" id="h-how">Como jogar</button></div></div>`);
-    const g = $('.deco .bar-glass'); g.style.setProperty('--p', 1); g.classList.add('full');
-    const go = (daily) => { if (M.save && !confirmNew) { confirmNew = true; toast('Isso apaga a run em andamento. Toque de novo para confirmar.', false); setTimeout(() => { confirmNew = false; }, 3500); return; } confirmNew = false; newRun(daily); };
-    if (M.save) $('#h-cont').onclick = resume; $('#h-new').onclick = () => go(false); $('#h-day').onclick = () => go(true);
-    $('#h-q').onclick = qSheet; $('#h-rec').onclick = recSheet; $('#h-how').onclick = howSheet; $('#h-lvl').onclick = qSheet;
+    clearInterval(clock); app.classList.remove('tense');
+    const lv = level(), q = quests(), dn = q.l.filter((x) => x.done).length, d = today(), dd = M.daily[d], bb = M.blitz[d], rivN = new Set(Object.values(M.riv).map((r) => r.n)).size;
+    const mode = (id, t, s, cls) => `<button class="mode ${cls}" data-m="${id}"><b>${t}</b><span>${s}</span></button>`;
+    show('home', `<div class="hero"><div class="hl">${LG.logo}</div><p class="sub">${M.name ? `<b>${M.name}</b>, ` : ''}até que fase você aguenta hoje?</p><div class="deco">${BAR.bottle()}${BAR.glass()}${BAR.cap(BAR.C.red)}${BAR.cap(BAR.C.purple)}${BAR.opener()}</div></div>
+      <button class="prize" id="h-prize"><b>Prêmio de ${mesNome()}</b><span>${myMonth().t ? `Sua melhor run: <b class="num">${fmt(myMonth().t)}</b>` : 'Maior pontuação em uma run leva'}${(() => { const l = monthLeader(); return l && l.t > myMonth().t ? ` · líder: ${l.n}, ${fmt(l.t)}` : ''; })()} · faltam ${diasMes()} ${diasMes() === 1 ? 'dia' : 'dias'}</span></button>
+      <button class="panel lvl" id="h-lvl"><div class="r"><b>${lv.name}</b><span class="lbl">${M.streak.n > 1 ? M.streak.n + ' dias seguidos · ' : ''}${lv.next ? M.xp + ' de ' + lv.next[0] + ' XP' : M.xp + ' XP'}</span></div><div class="pb"><i style="width:${lv.p * 100}%"></i></div></button>
+      <div class="col">${M.save ? `<button class="btn" id="h-cont">Continuar · ${MODES[M.save.mode || 'classico']}, fase ${M.save.fase}</button>` : ''}
+      <div class="modes">${mode('classico', 'Clássico', M.best.fase ? 'recorde: fase ' + M.best.fase : 'fases sem fim', 'a')}${mode('dia', 'Mesa do dia', dd && dd.tries ? 'hoje: ' + where(dd.p) : 'mesmo baralho para todos', 'b')}${mode('blitz', 'Relâmpago', bb && bb.t ? 'hoje: ' + fmt(bb.t) : '3 minutos, pontue o máximo', 'c')}${mode('caos', 'Caos', M.rec.caos.p ? 'recorde: ' + where(M.rec.caos.p) : 'mais sorte, mais azar', 'd')}</div>
+      <div class="row"><button class="btn ghost sm" id="h-board">Placar${rivN ? ' · ' + rivN : ''}</button><button class="btn ghost sm" id="h-q">Missões ${dn}/3</button><button class="btn ghost sm" id="h-how">Ajuda</button></div></div>`);
+    { const g = $('.deco .bar-glass'); g.style.setProperty('--p', 1); g.classList.add('full'); }
+    $$('.mode').forEach((b) => { b.onclick = () => { const m = b.dataset.m; if (m === 'blitz') return newBlitz(); if (M.save && !confirmNew) { confirmNew = true; toast('Isso apaga a run em andamento. Toque de novo para confirmar.', false); setTimeout(() => { confirmNew = false; }, 3500); return; } confirmNew = false; newRun(m); }; });
+    if (M.save) $('#h-cont').onclick = () => wipe(resume);
+    $('#h-prize').onclick = boardSheet; $('#h-q').onclick = qSheet; $('#h-board').onclick = boardSheet; $('#h-how').onclick = helpSheet; $('#h-lvl').onclick = qSheet;
     if (!memOK) toast('Este navegador não deixa salvar. Recordes e missões valem só enquanto a página estiver aberta.', false);
   }
-  let confirmNew = false;
-  function resume() { S = M.save; busy = false; if (S.stage === 'shop') shop(); else { renderMesa(true); } }
+  function resume() { S = M.save; busy = false; S.mode = S.mode || (S.daily ? 'dia' : 'classico'); if (!S.rules) S.rules = S.rule ? [S.rule] : []; S.gold = S.gold || []; S.bonus = S.bonus || null; S.bar = S.bar || { ch: 0, ca: 0 }; S.arm = S.arm || null; S.hang = !!S.hang; if (S.stage === 'shop') shop(); else renderMesa(true); }
   function qSheet() {
     const q = quests(), lv = level();
-    sheet(`<h2>Missões de hoje</h2><p>Mudam todo dia e são as mesmas para o time inteiro. Cada uma vale <b>2 tampinhas</b> na caixinha, que entram no começo da próxima run (até 6 por run), e 40 XP.</p>
+    sheet(`<h2>Missões de hoje</h2><p>Mudam todo dia e são as mesmas para o time inteiro. Cada uma vale <b>2 tampinhas</b> na caixinha, que entram no começo da próxima run (até 6 por run, menos na Mesa do dia), e 40 XP.</p>
       ${q.l.map((x) => { const d = QP[x.i], p = d.k === 'fase' || d.k === 'big' ? Math.min(x.p, d.n) : x.p; return `<div class="li ${x.done ? 'done' : ''}"><div class="t">${d.t}${x.done ? '' : `<div class="pb"><i style="width:${clamp(p / d.n, 0, 1) * 100}%"></i></div>`}</div><div class="v">${x.done ? 'feita' : d.k === 'big' ? fmt(p) : p + '/' + d.n}</div></div>`; }).join('')}
       <div class="li"><div class="t">Caixinha<small>tampinhas guardadas para a próxima run</small></div><div class="v">${M.bank}</div></div>
       <h2 style="margin-top:6px">Conquistas</h2><p>Nível atual: <b>${lv.name}</b>. Cada conquista vale 60 XP.</p>
       ${ACH.map((a) => `<div class="li ${M.ach[a.id] ? 'done' : ''}"><div class="t">${a.t}<small>${a.d}</small></div><div class="v">${M.ach[a.id] ? 'feita' : ''}</div></div>`).join('')}
       <button class="btn ghost" onclick="document.getElementById('sheet').classList.remove('on')">Fechar</button>`);
   }
-  function recSheet() {
-    const days = Object.keys(M.daily).sort().reverse().slice(0, 7);
-    const b = sheet(`<h2>Recordes</h2><div class="li"><div class="t">Fase mais alta</div><div class="v">${M.best.fase || '-'}</div></div><div class="li"><div class="t">Melhor mão</div><div class="v">${fmt(M.best.hand)}</div></div><div class="li"><div class="t">Mesas batidas no total</div><div class="v">${M.st.mesas}</div></div><div class="li"><div class="t">Runs jogadas</div><div class="v">${M.st.runs}</div></div>
-      <h2 style="margin-top:6px">Mesa do dia</h2><p>Todo mundo recebe o mesmo baralho e o mesmo boteco no dia. Compare com o time.</p>${days.map((d) => `<div class="li"><div class="t">${brDate(d)}<small>melhor mão ${fmt(M.daily[d].hand)}</small></div><div class="v">${where(M.daily[d].p)}</div></div>`).join('') || '<p>Você ainda não jogou a Mesa do dia.</p>'}
-      <button class="btn alt" id="r-share">Mandar meus recordes pro time</button><button class="btn ghost" id="r-x">Fechar</button>`);
-    b.querySelector('#r-x').onclick = closeSheet; const t = M.daily[today()];
-    b.querySelector('#r-share').onclick = () => share(`LIS na Mesa\nRecorde: fase ${M.best.fase}\nMelhor mão: ${fmt(M.best.hand)}${t ? `\nMesa do dia ${brDate(today())}: ${where(t.p)}` : ''}`);
+  function helpSheet() {
+    const b = sheet(`<h2>Ajuda</h2><button class="btn ghost" id="a-how">Como jogar e tabela de mãos</button><button class="btn ghost" id="a-news">Novidades da versão ${VER}</button><button class="btn ghost" id="a-name">Trocar meu nome${M.name ? ' (' + M.name + ')' : ''}</button><button class="btn ghost" id="a-snd">Som: ${M.snd ? 'ligado' : 'desligado'}</button><button class="btn" id="a-x">Fechar</button>`);
+    b.querySelector('#a-x').onclick = closeSheet; b.querySelector('#a-how').onclick = howSheet; b.querySelector('#a-news').onclick = () => newsSheet(); b.querySelector('#a-name').onclick = () => nameSheet(home); b.querySelector('#a-snd').onclick = () => { M.snd = !M.snd; persist(); helpSheet(); };
   }
   function howSheet() {
     const ex = [['A', 'K', '9', '7', '4'], ['K', 'K', '9', '7', '4'], ['K', 'K', '9', '9', '4'], ['K', 'K', 'K', '9', '4'], ['5', '6', '7', '8', '9'], ['♣', '♣', '♣', '♣', '♣'], ['K', 'K', 'K', '9', '9'], ['K', 'K', 'K', 'K', '4'], ['5♣', '6♣', '7♣', '8♣', '9♣']], on = [1, 2, 4, 3, 5, 5, 5, 4, 5];
     const hint = ['a carta mais alta', 'duas iguais', 'dois pares', 'três iguais', 'cinco em ordem', 'cinco do mesmo naipe', 'trinca e par', 'quatro iguais', 'em ordem e do mesmo naipe'];
     sheet(`<h2>Como jogar</h2><p>Toque em até <b>5 cartas</b> e jogue. A mão vale <b>fichas × mult</b>: as fichas somam o valor da mão e das cartas que pontuam. Some pontos até bater a <b>meta</b> antes de as mãos (garrafas) acabarem. Os descartes (tampinhas roxas) trocam cartas ruins.</p>
-      <p>Cada <b>fase</b> tem 3 mesas: Aquecimento, Rodada e Saideira. A Saideira tem uma regra que atrapalha. Bateu a mesa, você ganha <b>tampinhas</b> e vai pro <b>boteco</b>: lá compra cartas que mudam a conta (até 5) e paga rodadas que sobem o nível das mãos. As metas sobem a cada fase e não têm fim.</p>
+      <p>Cada <b>fase</b> tem 3 mesas: Aquecimento, Rodada e Saideira. A Saideira tem uma regra que atrapalha, e o boteco avisa qual é desde o começo da fase. Bateu a mesa, você ganha <b>tampinhas</b> e vai pro <b>boteco</b>: lá compra cartas que mudam a conta (até 5) e paga rodadas que sobem o nível das mãos.</p>
+      <p><b>Chope e cachaça:</b> os dois copos ao lado da mesa. Toque para armar antes de jogar a mão. O chope dá +50% de fichas e devolve um descarte. A cachaça dá ×2,5 mult, mas a mão seguinte vale metade.</p>
+      <p><b>Sorte:</b> toda carta que pontua tem uma pequena chance de virar <b>borboleta</b> e multiplicar o mult por 1,5. Duas na mesma mão dão cascata; três, tempestade. Cartas de <b>borda dourada</b> rendem 2 tampinhas quando pontuam. Passar do dobro da meta também paga.</p>
       <div>${L.HANDS.map((hh, i) => { const v = S && S.lv ? hv(i) : { chips: hh.chips, mult: hh.mult, lv: 1 }; return `<div class="hr"><div>${hh.name}<small>${hint[i]}</small></div><div class="mini">${ex[i].map((c, k) => `<i class="${k < on[i] ? '' : 'o'}" style="color:#1D1024">${c}</i>`).join('')}</div><div class="pv">${v.chips} × ${v.mult}</div></div>`; }).join('')}</div>
       <button class="btn ghost" onclick="document.getElementById('sheet').classList.remove('on')">Fechar</button>`);
   }
+  function newsSheet(then) {
+    const it = (t, d) => `<div class="li"><div class="t"><b>${t}</b><small>${d}</small></div></div>`;
+    const b = sheet(`<p class="tag">_versão ${VER}</p><h2>O que chegou na mesa</h2>
+      <div class="li prizeli"><div class="t"><b>Prêmio do mês</b><small>Todo fim de mês, quem tiver a maior pontuação ganha um prêmio exclusivo do LIS na Mesa. Vale a sua melhor run do mês em Clássico, Mesa do dia ou Caos. Mande seu resultado pro time para entrar no placar.</small></div></div>
+      ${it('Sua pontuação na tela', 'A mesa mostra quantos pontos a run já tem, o seu melhor do mês e quanto falta para alcançar o líder.')}
+      ${it('Chope', 'Arme antes de jogar: +50% de fichas na mão e um descarte de volta. Você começa cada run com um.')}
+      ${it('Cachaça', 'Arme antes de jogar: a mão vale ×2,5 mult. A mão seguinte vem de ressaca e vale metade, então escolha bem a hora.')}
+      ${it('Balcão do boteco', 'Chope e cachaça ficam à venda entre as mesas. Transbordar a meta rende um chope, e vencer a saideira rende uma cachaça.')}
+      ${it('Mais difícil', 'As metas sobem mais rápido, a saideira pede mais pontos, a Rodada ganha uma regra a partir da fase 4 e a saideira ganha duas a partir da fase 7.')}
+      ${it('Sem zoom sem querer', 'Tocar duas vezes seguidas não aproxima mais a tela.')}
+      ${it('Placar do time', 'Mande seu resultado com imagem e link. Quem abre o link já vê você no placar dele.')}
+      ${it('Relâmpago e Caos', 'Três minutos para pontuar o máximo, ou uma run com mais sorte e mais azar.')}
+      ${it('Efeito borboleta e cartas douradas', 'Qualquer carta pode multiplicar o mult por 1,5. Borda dourada rende tampinhas.')}
+      ${it('Sete cartas novas', 'Borboleta, Bola de neve, Fractal, Dobradinha, Chorinho, Dado e Cisne negro.')}
+      <button class="btn" id="n-x">Bora jogar</button>`, !!then);
+    b.querySelector('#n-x').onclick = () => { closeSheet(); if (then) then(); };
+  }
+  function nameSheet(then) {
+    const b = sheet(`<h2>Como o time te chama?</h2><p>O nome aparece na imagem do resultado e no placar dos colegas.</p><input id="nm" class="inp" maxlength="18" placeholder="Seu nome ou apelido" value="${M.name}" autocomplete="off"><button class="btn" id="nm-ok">Salvar</button>`, true);
+    const ok = () => { const v = b.querySelector('#nm').value.trim().replace(/[<>&"]/g, '').slice(0, 18); if (!v) { toast('Escreva um nome para aparecer no placar.', false); return; } M.name = v; persist(); closeSheet(); if (then) then(); };
+    b.querySelector('#nm-ok').onclick = ok; b.querySelector('#nm').addEventListener('keydown', (e) => { if (e.key === 'Enter') ok(); });
+  }
   function menu() {
-    const b = sheet(`<h2>Pausa</h2><button class="btn ghost" id="m-snd">Som: ${M.snd ? 'ligado' : 'desligado'}</button><button class="btn ghost" id="m-how">Como jogar e tabela de mãos</button><button class="btn ghost" id="m-q">Missões</button><button class="btn ghost" id="m-home">Sair pro início (a run fica salva)</button><button class="btn alt" id="m-quit">Desistir da run</button><button class="btn" id="m-x">Voltar pro jogo</button>`);
+    const b = sheet(`<h2>Pausa</h2>${isBlitz() ? '<p>O relógio do Relâmpago não para.</p>' : ''}<button class="btn ghost" id="m-snd">Som: ${M.snd ? 'ligado' : 'desligado'}</button><button class="btn ghost" id="m-how">Como jogar e tabela de mãos</button><button class="btn ghost" id="m-q">Missões</button>${isBlitz() ? '' : '<button class="btn ghost" id="m-home">Sair pro início (a run fica salva)</button>'}<button class="btn alt" id="m-quit">${isBlitz() ? 'Encerrar agora' : 'Desistir da run'}</button><button class="btn" id="m-x">Voltar pro jogo</button>`);
     b.querySelector('#m-x').onclick = closeSheet; b.querySelector('#m-snd').onclick = () => { M.snd = !M.snd; persist(); menu(); };
-    b.querySelector('#m-how').onclick = howSheet; b.querySelector('#m-q').onclick = qSheet; b.querySelector('#m-home').onclick = () => { save(); closeSheet(); home(); };
-    b.querySelector('#m-quit').onclick = () => { closeSheet(); if (S.stage === 'mesa') { S.hands = 0; lose(); } else { record(); M.save = null; persist(); home(); } };
+    b.querySelector('#m-how').onclick = howSheet; b.querySelector('#m-q').onclick = qSheet; if (!isBlitz()) b.querySelector('#m-home').onclick = () => { save(); closeSheet(); wipe(home); };
+    b.querySelector('#m-quit').onclick = () => { closeSheet(); if (busy) return; if (S.stage === 'mesa') { if (!isBlitz()) S.hands = 0; lose(); } else { record(); M.save = null; persist(); wipe(home); } };
   }
   document.addEventListener('visibilitychange', () => { if (document.hidden && S && S.stage !== 'over' && !busy) save(); });
-  window.__lis = { get S() { return S; }, M, J };
-  home();
+  window.__lis = { get S() { return S; }, M, J, enc, dec, result, cardPNG };
+
+  /* ---------- abertura: splash, resultado que veio no link, novidades e nome ---------- */
+  const fromHash = () => { const r = addRival(dec(((location.hash || '').match(/[#&]r=([\w-]+)/) || [])[1] || '')); if (location.hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* sem histórico */ } } return r; };
+  const incoming = fromHash();
+  /* link aberto com o jogo já carregado: entra no placar sem recarregar */
+  window.addEventListener('hashchange', () => { const r = fromHash(); if (!r) return; toast(`<b>${r.n}</b> fez ${rivalLine(r)}<small>Bate essa?</small>`); if (!S || S.stage === 'over' || !$('.hand')) boardSheet(); });
+  function afterSplash() {
+    home();
+    const greet = () => { if (incoming) { toast(`<b>${incoming.n}</b> fez ${rivalLine(incoming)}<small>Bate essa?</small>`); setTimeout(boardSheet, 900); } };
+    const askName = () => (M.name ? greet() : nameSheet(() => { home(); greet(); }));
+    if (M.ver !== VER) { M.ver = VER; persist(); newsSheet(askName); } else askName();
+  }
+  (function splash() {
+    const sp = $('#splash'); if (RM) { sp.remove(); return afterSplash(); }
+    sp.innerHTML = `<div class="sl">${LG.logo}</div><div class="sd">${BAR.bottle()}${BAR.glass()}${BAR.cap(BAR.C.red)}</div>`;
+    const q = (s) => sp.querySelector(s), pop = 'cubic-bezier(.3,1.5,.5,1)', out = 'cubic-bezier(.2,.85,.25,1)', A = (el, kf, o) => el.animate(kf, Object.assign({ fill: 'backwards' }, o));
+    A(q('.lg-L'), [{ transform: 'translateX(-500px) skewX(-14deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, delay: 120, easing: pop });
+    A(q('.lg-S'), [{ transform: 'translateX(500px) skewX(14deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, delay: 210, easing: pop });
+    A(q('.lg-I'), [{ transform: 'translate(500px, 600px) rotate(70deg) scaleX(1)', easing: out }, { transform: 'translate(0, 0) rotate(0deg) scaleX(1)', offset: 0.6, easing: 'ease-in' }, { transform: 'scaleX(0)', offset: 0.8, easing: 'ease-out' }, { transform: 'scaleX(1)' }], { duration: 800, delay: 420 });
+    A(q('.lg-back'), [{ opacity: 1 }, { opacity: 1, offset: 0.8 }, { opacity: 0, offset: 0.801 }, { opacity: 0 }], { duration: 800, delay: 420 });
+    A(q('.lg-up'), [{ transform: 'none' }, { transform: 'translateY(-36px) rotate(-7deg)' }], { duration: 320, delay: 1260, easing: pop });
+    A(q('.lg-ring'), [{ opacity: 0, transform: 'scale(.8)' }, { opacity: 1, transform: 'none' }], { duration: 280, delay: 1260, easing: pop });
+    A(q('.lg-tag'), [{ transform: 'scaleX(0)' }, { transform: 'none' }], { duration: 340, delay: 1480, easing: out });
+    $$('.sd > *', sp).forEach((e, i) => A(e, [{ transform: 'translateY(-60px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 480, delay: 1650 + i * 110, easing: pop }));
+    q('.bar-glass').style.setProperty('--p', 1); q('.bar-glass').classList.add('full');
+    let done = false; const end = () => { if (done) return; done = true; afterSplash(); sp.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 320, fill: 'forwards' }).onfinish = () => sp.remove(); };
+    const t = setTimeout(end, 2700); sp.addEventListener('pointerdown', () => { clearTimeout(t); end(); }, { once: true });
+  })();
 })();
 
 </script>
